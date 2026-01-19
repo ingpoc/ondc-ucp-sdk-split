@@ -4,7 +4,7 @@
  */
 
 import express, { type Request, type Response, type Express } from 'express';
-import { type BecknMessage, verifyAuthHeader } from '@ondc-agent/shared';
+import { type BecknMessage, verifyAuthHeader } from '@ondc-sdk/shared';
 
 /**
  * Handler function type for ONDC callbacks

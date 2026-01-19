@@ -3,7 +3,7 @@
  * Integrates webhook server with state store for transaction correlation
  */
 
-import type { BecknMessage } from '@ondc-agent/shared';
+import type { BecknMessage } from '@ondc-sdk/shared';
 import type { StateStore } from '../state/store';
 import type { AsyncPoller } from '../state/poller';
 import { createCallbackResult, createCallbackError } from '../state/poller';

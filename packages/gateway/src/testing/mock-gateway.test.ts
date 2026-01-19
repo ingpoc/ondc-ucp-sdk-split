@@ -4,7 +4,7 @@
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { MockGateway, createMockGateway, type MockGatewayResponse } from './mock-gateway';
-import type { BecknCatalog } from '@ondc-agent/shared';
+import type { BecknCatalog } from '@ondc-sdk/shared';
 
 /**
  * Type for health check response

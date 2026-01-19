@@ -5,9 +5,9 @@
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { ucpToBecknIntent, becknToUcpCatalog } from '@ondc-agent/shared';
-import type { UCPSearchQuery, UCPCatalog, BecknOnSearchResponse } from '@ondc-agent/shared';
-import type { ONDCClient } from '@ondc-agent/shared';
+import { ucpToBecknIntent, becknToUcpCatalog } from '@ondc-sdk/shared';
+import type { UCPSearchQuery, UCPCatalog, BecknOnSearchResponse } from '@ondc-sdk/shared';
+import type { ONDCClient } from '@ondc-sdk/shared';
 import type { StateStore } from '../../state/store';
 import type { AsyncPoller } from '../../state/poller';
 

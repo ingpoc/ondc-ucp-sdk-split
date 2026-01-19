@@ -11,7 +11,7 @@ import type {
   BecknCatalog,
   BecknProvider,
   BecknItem,
-} from '@ondc-agent/shared';
+} from '@ondc-sdk/shared';
 
 /**
  * Mock gateway configuration

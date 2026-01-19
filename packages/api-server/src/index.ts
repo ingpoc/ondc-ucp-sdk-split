@@ -1,11 +1,11 @@
 import express, { type Express, type Request, type Response } from 'express';
 import cors from 'cors';
-import type { BecknOnSearchResponse, UCPSearchPreferences, UCPLocation, BecknItem, BecknCatalog } from '@ondc-agent/shared';
+import type { BecknOnSearchResponse, UCPSearchPreferences, UCPLocation, BecknItem, BecknCatalog } from '@ondc-sdk/shared';
 
-import { MockGateway, type MockGatewayConfig } from '@ondc-agent/gateway';
-import { StateStore } from '@ondc-agent/gateway';
-import type { UCPSession, UCPSessionItem, UCPSessionStatus, UCPQuote } from '@ondc-agent/shared';
-import type { UCPOrder, UCPOrderStatus } from '@ondc-agent/shared';
+import { MockGateway, type MockGatewayConfig } from '@ondc-sdk/gateway';
+import { StateStore } from '@ondc-sdk/gateway';
+import type { UCPSession, UCPSessionItem, UCPSessionStatus, UCPQuote } from '@ondc-sdk/shared';
+import type { UCPOrder, UCPOrderStatus } from '@ondc-sdk/shared';
 
 import { executeBuyerAgent, executeSellerAgent, messageToSSE } from './agent-service.js';
 

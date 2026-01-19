@@ -1,72 +1,106 @@
-# Publishing to npm
+# Publishing to npm (Automated via GitHub Actions)
 
-## Prerequisites
+## Automated Publishing Workflow
 
-1. **Login to npm**:
+This repository uses GitHub Actions to automatically publish packages to npm when you push a version tag.
 
-   ```bash
-   npm login
-   ```
+### One-Command Publishing Process
 
-2. **Build all packages**:
+```bash
+# 1. Make your changes
+git add .
+git commit -m "feat: add new feature"
 
-   ```bash
-   pnpm build
-   ```
+# 2. Bump version (does all packages at once)
+pnpm version patch --no-git-tag-version  # or minor/major
+
+# 3. Commit version bump
+git add .
+git commit -m "chore: bump version to 0.1.1"
+
+# 4. Create and push tag (triggers GitHub Actions)
+git tag v0.1.1
+git push origin main --tags
+
+# That's it! GitHub Actions will:
+# - Build all packages
+# - Publish to npm
+# - Send you the results
+```
+
+## Setup Required (One-Time)
+
+### 1. Create npm token
+
+```bash
+npm login
+# Or create token at: https://www.npmjs.com/settings/tokens
+```
+
+### 2. Add NPM_TOKEN to GitHub Secrets
+
+1. Go to repository Settings → Secrets and variables → Actions
+2. Click "New repository secret"
+3. Name: `NPM_TOKEN`
+4. Value: Your npm token (from step 1)
+
+### 3. Enable GitHub Actions
+
+1. Go to repository Settings → Actions → General
+2. Enable "Allow all actions and reusable workflows"
+
+## Manual Publishing (If Needed)
+
+```bash
+# Build first
+pnpm build
+
+# Publish all packages
+pnpm publish:all
+
+# Or publish individual packages
+cd packages/shared
+pnpm publish --access public
+```
 
 ## Publishing Order
 
-Publish packages in dependency order:
+Packages are published in dependency order automatically:
 
-1. **@ondc-sdk/shared** (no internal dependencies)
-2. **@ondc-sdk/seller-sdk** (depends on shared)
-3. **@ondc-sdk/gateway** (depends on shared)
-
-## Publish All
-
-```bash
-# Publish all packages at once
-pnpm publish:all
-```
-
-## Publish Individual Package
-
-```bash
-# From specific package directory
-cd packages/shared
-pnpm publish --access public
-
-cd ../seller-sdk
-pnpm publish --access public
-
-cd ../gateway
-pnpm publish --access public
-```
+1. `@ondc-sdk/shared` (no dependencies)
+2. `@ondc-sdk/seller-sdk` (depends on shared)
+3. `@ondc-sdk/gateway` (depends on shared)
 
 ## Version Bumping
 
-To release a new version:
-
 ```bash
-# Bump version in all packages
-pnpm version <major|minor|patch> --no-git-tag-version
+# Patch (bug fixes) - 0.1.0 → 0.1.1
+pnpm version patch --no-git-tag-version
 
-# Update package.json files manually, then:
-git add .
-git commit -m "chore: bump version to x.y.z"
-git tag v0.2.0
+# Minor (new features) - 0.1.0 → 0.2.0
+pnpm version minor --no-git-tag-version
 
-# Publish
-pnpm publish:all
+# Major (breaking changes) - 0.1.0 → 1.0.0
+pnpm version major --no-git-tag-version
 ```
 
 ## Verification
 
-After publishing, verify:
+After publishing:
 
 ```bash
-# Check package on npm
 npm view @ondc-sdk/shared
 npm view @ondc-sdk/gateway
 npm view @ondc-sdk/seller-sdk
 ```
+
+## Development Workflow
+
+1. Make changes in SDK repo
+2. Test locally: `pnpm build && pnpm test`
+3. Commit: `git commit -m "description"`
+4. Bump version: `pnpm version patch --no-git-tag-version`
+5. Commit version: `git commit -am "chore: bump version"`
+6. Tag and push: `git tag v0.1.1 && git push origin main --tags`
+7. GitHub Actions publishes automatically
+8. Portals update with: `pnpm update @ondc-sdk/shared`

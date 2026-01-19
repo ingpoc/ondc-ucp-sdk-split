@@ -7,8 +7,8 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { SellerClient, type SellerClientConfig } from '../client';
 
 // Mock ONDCClient
-vi.mock('@ondc-agent/shared', async () => {
-  const actual = await vi.importActual<typeof import('@ondc-agent/shared')>('@ondc-agent/shared');
+vi.mock('@ondc-sdk/shared', async () => {
+  const actual = await vi.importActual<typeof import('@ondc-sdk/shared')>('@ondc-sdk/shared');
   return {
     ...actual,
     ONDCClient: vi.fn().mockImplementation(() => ({

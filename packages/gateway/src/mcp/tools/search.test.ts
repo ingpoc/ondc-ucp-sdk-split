@@ -7,7 +7,7 @@ import { registerSearchTool } from './search';
 import type { SearchToolDependencies } from './search';
 import type { StateStore } from '../../state/store';
 import type { AsyncPoller } from '../../state/poller';
-import type { ONDCClient } from '@ondc-agent/shared';
+import type { ONDCClient } from '@ondc-sdk/shared';
 
 // Mock MCP Server
 const mockRegisterTool = vi.fn();

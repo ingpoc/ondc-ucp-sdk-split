@@ -6,7 +6,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { CallbackManager } from './manager';
 import { StateStore } from '../state/store';
 import { AsyncPoller } from '../state/poller';
-import type { BecknMessage } from '@ondc-agent/shared';
+import type { BecknMessage } from '@ondc-sdk/shared';
 
 describe('CallbackManager', () => {
   let store: StateStore;

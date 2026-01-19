@@ -3,7 +3,7 @@
  * Client for seller-side ONDC protocol operations
  */
 
-import { ONDCClient, type ONDCClientConfig } from '@ondc-agent/shared';
+import { ONDCClient, type ONDCClientConfig } from '@ondc-sdk/shared';
 import type {
   BecknContext,
   BecknSearchRequest,
@@ -14,9 +14,9 @@ import type {
   BecknOnInitResponse,
   BecknConfirmRequest,
   BecknOnConfirmResponse,
-} from '@ondc-agent/shared';
-import { ucpToBecknIntent } from '@ondc-agent/shared';
-import type { UCPSearchQuery } from '@ondc-agent/shared';
+} from '@ondc-sdk/shared';
+import { ucpToBecknIntent } from '@ondc-sdk/shared';
+import type { UCPSearchQuery } from '@ondc-sdk/shared';
 
 const DEFAULT_CONFIG = {
   domain: 'ONDC:RET10',

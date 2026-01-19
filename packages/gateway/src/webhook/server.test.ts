@@ -5,7 +5,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import request from 'supertest';
 import { WebhookServer } from './server';
-import type { BecknMessage } from '@ondc-agent/shared';
+import type { BecknMessage } from '@ondc-sdk/shared';
 
 describe('WebhookServer', () => {
   let server: WebhookServer;
@@ -438,7 +438,7 @@ describe('WebhookServer', () => {
       const serverWithSig = new WebhookServer({ requireSignature: true });
 
       // Import crypto functions
-      const { generateKeyPair, buildAuthHeader } = await import('@ondc-agent/shared');
+      const { generateKeyPair, buildAuthHeader } = await import('@ondc-sdk/shared');
 
       // Generate key pair for the BPP
       const keyPair = await generateKeyPair();
@@ -489,7 +489,7 @@ describe('WebhookServer', () => {
     it('should reject invalid signatures', async () => {
       const serverWithSig = new WebhookServer({ requireSignature: true });
 
-      const { generateKeyPair } = await import('@ondc-agent/shared');
+      const { generateKeyPair } = await import('@ondc-sdk/shared');
 
       // Register one key
       const keyPair = await generateKeyPair();
@@ -608,7 +608,7 @@ describe('WebhookServer', () => {
     it('should allow signature verification bypass when registered', async () => {
       const serverWithSig = new WebhookServer({ requireSignature: true });
 
-      const { generateKeyPair, buildAuthHeader } = await import('@ondc-agent/shared');
+      const { generateKeyPair, buildAuthHeader } = await import('@ondc-sdk/shared');
 
       // Generate key pair for the BPP
       const keyPair = await generateKeyPair();

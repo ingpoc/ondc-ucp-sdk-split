@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect, beforeAll } from 'vitest';
-import type { UCPOrder, UCPSession, BecknItem } from '@ondc-agent/shared';
+import type { UCPOrder, UCPSession, BecknItem } from '@ondc-sdk/shared';
 
 const API_BASE = 'http://localhost:3001';
 
