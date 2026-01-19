@@ -1,7 +1,6 @@
 {
   "name": "@ondc-sdk/api-server",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Express API server for ONDC portals with direct SDK integration",
   "main": "./dist/index.js",
@@ -34,5 +33,8 @@
     "tsup": "^8.0.0",
     "tsx": "^4.7.0",
     "typescript": "^5.3.3"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

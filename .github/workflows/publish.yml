@@ -25,7 +25,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 9
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -33,7 +33,7 @@ jobs:
       - name: Build packages
         run: pnpm build
 
-      - name: Publish packages
-        run: pnpm publish -r --access public
+      - name: Publish packages with OIDC
+        run: pnpm publish -r --access public --no-git-checks --provenance
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
