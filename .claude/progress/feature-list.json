@@ -30,7 +30,7 @@
       "id": "F003",
       "description": "Setup ESLint and Prettier configuration",
       "priority": "mvp",
-      "status": "pending",
+      "status": "implemented",
       "tier": "mvp",
       "acceptance": [
         "ESLint config in eslint.config.mjs",
@@ -43,7 +43,7 @@
       "id": "F004",
       "description": "Implement shared package utilities",
       "priority": "mvp",
-      "status": "pending",
+      "status": "implemented",
       "tier": "mvp",
       "acceptance": [
         "Crypto utilities for signing/verification",
@@ -56,7 +56,7 @@
       "id": "F005",
       "description": "Implement gateway package with MCP server",
       "priority": "mvp",
-      "status": "pending",
+      "status": "implemented",
       "tier": "mvp",
       "acceptance": [
         "MCP server with ONDC tools",
@@ -69,7 +69,7 @@
       "id": "F006",
       "description": "Implement seller-sdk package",
       "priority": "core",
-      "status": "pending",
+      "status": "implemented",
       "tier": "core",
       "acceptance": [
         "Seller client with ONDC protocol methods",
@@ -82,7 +82,7 @@
       "id": "F007",
       "description": "Implement api-server package",
       "priority": "core",
-      "status": "pending",
+      "status": "implemented",
       "tier": "core",
       "acceptance": [
         "Express server with health endpoint",
