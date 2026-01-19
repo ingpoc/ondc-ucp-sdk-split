@@ -9,7 +9,8 @@
     "dev": "pnpm --filter './packages/api-server' dev",
     "typecheck": "pnpm -r --filter './packages/**' typecheck",
     "test": "pnpm -r --filter './packages/**' test",
-    "clean": "pnpm -r --filter './packages/**' clean"
+    "clean": "pnpm -r --filter './packages/**' clean",
+    "publish:all": "pnpm publish -r --filter './packages/**' --access public"
   },
   "devDependencies": {
     "typescript": "^5.7.2"
