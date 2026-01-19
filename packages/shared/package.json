@@ -1,6 +1,6 @@
 {
   "name": "@ondc-sdk/shared",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared types, crypto, and utilities for ONDC SDK",
   "type": "module",
   "main": "./dist/index.js",
@@ -21,10 +21,6 @@
     "./errors": {
       "import": "./dist/errors/index.js",
       "types": "./dist/errors/index.d.ts"
-    },
-    "./design-system": {
-      "import": "./dist/design-system/index.js",
-      "types": "./dist/design-system/index.d.ts"
     }
   },
   "files": [
@@ -35,9 +31,6 @@
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist"
   },
-  "peerDependencies": {
-    "react": "^18.0.0"
-  },
   "dependencies": {
     "axios": "^1.13.2",
     "libsodium-wrappers": "^0.7.15",
@@ -46,7 +39,6 @@
   "devDependencies": {
     "@types/libsodium-wrappers": "^0.7.14",
     "@types/node": "^20.10.0",
-    "@types/react": "^18.0.0",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2"
   },

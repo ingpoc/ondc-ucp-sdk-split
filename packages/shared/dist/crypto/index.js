@@ -10,14 +10,8 @@ async function getSodium() {
 async function generateKeyPair() {
   const sodium = await getSodium();
   const keyPair = sodium.crypto_sign_keypair();
-  const publicKey = sodium.to_base64(
-    keyPair.publicKey,
-    sodium.base64_variants.ORIGINAL
-  );
-  const privateKey = sodium.to_base64(
-    keyPair.privateKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const publicKey = sodium.to_base64(keyPair.publicKey, sodium.base64_variants.ORIGINAL);
+  const privateKey = sodium.to_base64(keyPair.privateKey, sodium.base64_variants.ORIGINAL);
   return {
     publicKey,
     privateKey
@@ -25,19 +19,10 @@ async function generateKeyPair() {
 }
 async function generateKeyPairFromSeed(seed) {
   const sodium = await getSodium();
-  const seedBytes = sodium.from_base64(
-    seed,
-    sodium.base64_variants.ORIGINAL
-  );
+  const seedBytes = sodium.from_base64(seed, sodium.base64_variants.ORIGINAL);
   const keyPair = sodium.crypto_sign_seed_keypair(seedBytes);
-  const publicKey = sodium.to_base64(
-    keyPair.publicKey,
-    sodium.base64_variants.ORIGINAL
-  );
-  const privateKey = sodium.to_base64(
-    keyPair.privateKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const publicKey = sodium.to_base64(keyPair.publicKey, sodium.base64_variants.ORIGINAL);
+  const privateKey = sodium.to_base64(keyPair.privateKey, sodium.base64_variants.ORIGINAL);
   return {
     publicKey,
     privateKey
@@ -45,15 +30,9 @@ async function generateKeyPairFromSeed(seed) {
 }
 async function getPublicKey(privateKey) {
   const sodium = await getSodium();
-  const privateKeyBytes = sodium.from_base64(
-    privateKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const privateKeyBytes = sodium.from_base64(privateKey, sodium.base64_variants.ORIGINAL);
   const publicKeyBytes = privateKeyBytes.subarray(32);
-  return sodium.to_base64(
-    publicKeyBytes,
-    sodium.base64_variants.ORIGINAL
-  );
+  return sodium.to_base64(publicKeyBytes, sodium.base64_variants.ORIGINAL);
 }
 
 // src/crypto/signing.ts
@@ -65,36 +44,17 @@ async function getSodium2() {
 async function signMessage(message, privateKey) {
   const sodium = await getSodium2();
   const messageBytes = sodium.from_string(message);
-  const privateKeyBytes = sodium.from_base64(
-    privateKey,
-    sodium.base64_variants.ORIGINAL
-  );
-  const signatureBytes = sodium.crypto_sign_detached(
-    messageBytes,
-    privateKeyBytes
-  );
-  return sodium.to_base64(
-    signatureBytes,
-    sodium.base64_variants.ORIGINAL
-  );
+  const privateKeyBytes = sodium.from_base64(privateKey, sodium.base64_variants.ORIGINAL);
+  const signatureBytes = sodium.crypto_sign_detached(messageBytes, privateKeyBytes);
+  return sodium.to_base64(signatureBytes, sodium.base64_variants.ORIGINAL);
 }
 function verifySignature(message, signature, publicKey) {
   try {
     const sodium = _sodium2;
     const messageBytes = sodium.from_string(message);
-    const signatureBytes = sodium.from_base64(
-      signature,
-      sodium.base64_variants.ORIGINAL
-    );
-    const publicKeyBytes = sodium.from_base64(
-      publicKey,
-      sodium.base64_variants.ORIGINAL
-    );
-    return sodium.crypto_sign_verify_detached(
-      signatureBytes,
-      messageBytes,
-      publicKeyBytes
-    );
+    const signatureBytes = sodium.from_base64(signature, sodium.base64_variants.ORIGINAL);
+    const publicKeyBytes = sodium.from_base64(publicKey, sodium.base64_variants.ORIGINAL);
+    return sodium.crypto_sign_verify_detached(signatureBytes, messageBytes, publicKeyBytes);
   } catch {
     return false;
   }
