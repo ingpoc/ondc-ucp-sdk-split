@@ -75,6 +75,19 @@ done
 echo "✓ Build artifacts present"
 
 # ============================================================================
+# Check vitest config (F001 learning)
+# ============================================================================
+
+echo ""
+echo "Checking test configuration..."
+
+if [ ! -f "vitest.config.ts" ]; then
+  echo "⚠ vitest.config.ts not found - tests may not run properly" >&2
+else
+  echo "✓ vitest.config.ts present"
+fi
+
+# ============================================================================
 # Final result
 # ============================================================================
 
