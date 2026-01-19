@@ -1,0 +1,21 @@
+{
+  "name": "ondc-ucp-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ONDC UCP SDK - Core SDK packages and API gateway",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r --filter './packages/**' build",
+    "dev": "pnpm --filter './packages/api-server' dev",
+    "typecheck": "pnpm -r --filter './packages/**' typecheck",
+    "test": "pnpm -r --filter './packages/**' test",
+    "clean": "pnpm -r --filter './packages/**' clean"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
