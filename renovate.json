@@ -5,8 +5,22 @@
     {
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchFiles": ["package.json"],
+      "lockFileMaintenance": {
+        "enabled": true
+      }
     }
   ],
+  "npmrc": "engine-strict=true",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["every weekend"]
+  },
   "schedule": ["every weekend"],
-  "timezone": "Asia/Kolkata"
+  "timezone": "Asia/Kolkata",
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2
 }
