@@ -4,7 +4,7 @@
       "id": "F001",
       "description": "Configure CI workflow with test coverage reporting",
       "priority": "mvp",
-      "status": "pending",
+      "status": "implemented",
       "tier": "mvp",
       "acceptance": [
         "CI workflow runs on push/PR",
