@@ -1,0 +1,141 @@
+{
+  "features": [
+    {
+      "id": "F001",
+      "description": "Configure CI workflow with test coverage reporting",
+      "priority": "mvp",
+      "status": "pending",
+      "tier": "mvp",
+      "acceptance": [
+        "CI workflow runs on push/PR",
+        "Tests execute with pnpm test",
+        "Coverage uploads to Codecov",
+        "Typecheck runs in CI"
+      ]
+    },
+    {
+      "id": "F002",
+      "description": "Configure publish workflow with OIDC",
+      "priority": "mvp",
+      "status": "pending",
+      "tier": "mvp",
+      "acceptance": [
+        "Publish workflow triggers on version tags",
+        "OIDC authentication configured",
+        "Provenance enabled",
+        "Packages publish to npm"
+      ]
+    },
+    {
+      "id": "F003",
+      "description": "Setup ESLint and Prettier configuration",
+      "priority": "mvp",
+      "status": "pending",
+      "tier": "mvp",
+      "acceptance": [
+        "ESLint config in eslint.config.mjs",
+        "Prettier config in .prettierrc",
+        "Lint and format scripts work",
+        "CI runs lint checks"
+      ]
+    },
+    {
+      "id": "F004",
+      "description": "Implement shared package utilities",
+      "priority": "mvp",
+      "status": "pending",
+      "tier": "mvp",
+      "acceptance": [
+        "Crypto utilities for signing/verification",
+        "JSON schema validation",
+        "Type definitions",
+        "Unit tests with 80% coverage"
+      ]
+    },
+    {
+      "id": "F005",
+      "description": "Implement gateway package with MCP server",
+      "priority": "mvp",
+      "status": "pending",
+      "tier": "mvp",
+      "acceptance": [
+        "MCP server with ONDC tools",
+        "Webhook handler",
+        "ONDC protocol client",
+        "Unit tests with 80% coverage"
+      ]
+    },
+    {
+      "id": "F006",
+      "description": "Implement seller-sdk package",
+      "priority": "core",
+      "status": "pending",
+      "tier": "core",
+      "acceptance": [
+        "Seller client with ONDC protocol methods",
+        "Catalog management",
+        "Order lifecycle management",
+        "Unit tests with 80% coverage"
+      ]
+    },
+    {
+      "id": "F007",
+      "description": "Implement api-server package",
+      "priority": "core",
+      "status": "pending",
+      "tier": "core",
+      "acceptance": [
+        "Express server with health endpoint",
+        "API routes for seller operations",
+        "Webhook receiver",
+        "Unit tests with 80% coverage"
+      ]
+    },
+    {
+      "id": "F008",
+      "description": "Configure Renovate for dependency updates",
+      "priority": "core",
+      "status": "pending",
+      "tier": "core",
+      "acceptance": [
+        "Renovate config in renovate.json",
+        "Automated PRs for dependencies",
+        "Compatibility with pnpm"
+      ]
+    },
+    {
+      "id": "F009",
+      "description": "Add comprehensive documentation",
+      "priority": "full",
+      "status": "pending",
+      "tier": "full",
+      "acceptance": [
+        "API documentation for each package",
+        "Usage examples",
+        "Contributing guidelines",
+        "README for each package"
+      ]
+    },
+    {
+      "id": "F010",
+      "description": "Add integration tests",
+      "priority": "full",
+      "status": "pending",
+      "tier": "full",
+      "acceptance": [
+        "End-to-end ONDC protocol tests",
+        "Mock ONDC gateway for testing",
+        "Webhook integration tests",
+        "Coverage report maintained"
+      ]
+    }
+  ],
+  "metadata": {
+    "created": "2025-01-19",
+    "project": "ondc-ucp-sdk",
+    "total": 10,
+    "mvp": 5,
+    "core": 3,
+    "full": 2
+  }
+}
