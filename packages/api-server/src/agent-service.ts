@@ -21,18 +21,18 @@ const PROJECT_ROOT = '/Users/gurusharan/Documents/remote-claude/Research/ondc-uc
 const ONDC_MCP_SERVERS: Record<string, MCPServerConfig> = {
   'token-efficient': {
     command: 'srt',
-    args: ['node', `${PROJECT_ROOT}/mcp/token-efficient-mcp/dist/index.js`]
+    args: ['node', `${PROJECT_ROOT}/mcp/token-efficient-mcp/dist/index.js`],
   },
   'context-graph': {
     command: 'uv',
     args: ['--directory', `${PROJECT_ROOT}/mcp/context-graph-mcp`, 'run', 'python', 'server.py'],
-    env: { VOYAGE_API_KEY: process.env.VOYAGE_API_KEY || '' }
+    env: { VOYAGE_API_KEY: process.env.VOYAGE_API_KEY || '' },
   },
   'ondc-shopping': {
     command: 'node',
     args: [`${PROJECT_ROOT}/mcp/ondc-shopping-mcp/dist/index.js`],
-    env: { API_BASE_URL: process.env.API_BASE_URL || 'http://localhost:3001' }
-  }
+    env: { API_BASE_URL: process.env.API_BASE_URL || 'http://localhost:3001' },
+  },
 };
 
 const BUYER_ALLOWED_TOOLS = [
@@ -49,7 +49,7 @@ const BUYER_ALLOWED_TOOLS = [
   'mcp__ondc-shopping__ondc_checkout_quote',
   'mcp__ondc-shopping__ondc_order_create',
   'mcp__ondc-shopping__ondc_order_track',
-  'mcp__ondc-shopping__ondc_order_cancel'
+  'mcp__ondc-shopping__ondc_order_cancel',
 ];
 
 const SELLER_ALLOWED_TOOLS = [
@@ -58,7 +58,7 @@ const SELLER_ALLOWED_TOOLS = [
   'mcp__token-efficient__process_logs',
   'mcp__context-graph__context_query_traces',
   'mcp__context-graph__context_store_trace',
-  'mcp__context-graph__context_update_outcome'
+  'mcp__context-graph__context_update_outcome',
 ];
 
 function loadBuyerSkillContent(): string {
@@ -101,7 +101,7 @@ function createErrorMessage(error: unknown): SDKResultError {
     permission_denials: [],
     errors: [errorMessage],
     uuid: crypto.randomUUID(),
-    session_id: ''
+    session_id: '',
   };
 }
 
@@ -131,9 +131,7 @@ ${prompt}
 - Let the backend handle structured data formatting`;
 }
 
-export async function* executeBuyerAgent(
-  request: AgentRequest
-): AsyncGenerator<SDKMessage> {
+export async function* executeBuyerAgent(request: AgentRequest): AsyncGenerator<SDKMessage> {
   const { prompt, sessionId, context } = request;
 
   try {
@@ -142,7 +140,7 @@ export async function* executeBuyerAgent(
       allowedTools: BUYER_ALLOWED_TOOLS,
       model: 'claude-sonnet-4-5',
       cwd: process.cwd(),
-      ...(context && { extraArgs: context as Record<string, string | null> })
+      ...(context && { extraArgs: context as Record<string, string | null> }),
     };
 
     const response = query({ prompt: buildBuyerPrompt(prompt, sessionId), options });
@@ -155,9 +153,7 @@ export async function* executeBuyerAgent(
   }
 }
 
-export async function* executeSellerAgent(
-  request: AgentRequest
-): AsyncGenerator<SDKMessage> {
+export async function* executeSellerAgent(request: AgentRequest): AsyncGenerator<SDKMessage> {
   const { prompt, context } = request;
 
   try {
@@ -178,7 +174,7 @@ Use the token-efficient MCP tools for data processing and context-graph for lear
       allowedTools: SELLER_ALLOWED_TOOLS,
       model: 'claude-sonnet-4-5',
       cwd: process.cwd(),
-      ...(context && { extraArgs: context as Record<string, string | null> })
+      ...(context && { extraArgs: context as Record<string, string | null> }),
     };
 
     const response = query({ prompt: sellerPrompt, options });
@@ -206,10 +202,12 @@ function extractTextContent(message: SDKMessage): string {
 
 function extractProductCards(message: SDKMessage): SDKMessage | null {
   const msg = message.message as {
-    content?: Array<{
-      type: string;
-      content?: { type?: string; cards?: unknown[]; message?: string };
-    }> | undefined
+    content?:
+      | Array<{
+          type: string;
+          content?: { type?: string; cards?: unknown[]; message?: string };
+        }>
+      | undefined;
   };
 
   if (!msg.content || !Array.isArray(msg.content)) {
@@ -227,7 +225,7 @@ function extractProductCards(message: SDKMessage): SDKMessage | null {
           type: 'assistant',
           content: content.message || '',
           structured_data: content,
-          session_id: message.session_id
+          session_id: message.session_id,
         };
       }
     }
@@ -241,7 +239,7 @@ function transformMessageForFrontend(message: SDKMessage): SDKMessage {
     return {
       type: 'assistant',
       content: extractTextContent(message),
-      session_id: message.session_id
+      session_id: message.session_id,
     };
   }
 
@@ -256,7 +254,7 @@ function transformMessageForFrontend(message: SDKMessage): SDKMessage {
     return {
       type: 'tool_progress',
       tool_name: '',
-      session_id: message.session_id
+      session_id: message.session_id,
     };
   }
 

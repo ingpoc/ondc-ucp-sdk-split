@@ -106,9 +106,12 @@ export class SearchCache {
     };
 
     // Start periodic cleanup
-    this.cleanupTimer = setInterval(() => {
-      this.cleanup();
-    }, Math.min(this.config.ttl, 10000)); // Cleanup at least every 10 seconds
+    this.cleanupTimer = setInterval(
+      () => {
+        this.cleanup();
+      },
+      Math.min(this.config.ttl, 10000)
+    ); // Cleanup at least every 10 seconds
 
     this.debug('SearchCache initialized', this.config);
   }
@@ -120,10 +123,7 @@ export class SearchCache {
    * @param searchFn - Async function to execute if cache miss
    * @returns Promise resolving to search results
    */
-  async getOrSet<T>(
-    params: Record<string, unknown>,
-    searchFn: () => Promise<T>
-  ): Promise<T> {
+  async getOrSet<T>(params: Record<string, unknown>, searchFn: () => Promise<T>): Promise<T> {
     const key = generateCacheKey(params);
     const now = Date.now();
 
@@ -137,12 +137,7 @@ export class SearchCache {
     }
 
     // Check for in-progress search with merging enabled
-    if (
-      this.config.enableMerging &&
-      cached &&
-      cached.inProgress &&
-      cached.expiresAt > now
-    ) {
+    if (this.config.enableMerging && cached && cached.inProgress && cached.expiresAt > now) {
       this.debug('Request merged', { key, pendingCount: cached.pending.length });
       this.stats.merges++;
 
@@ -213,7 +208,10 @@ export class SearchCache {
       }
       entry.pending = [];
 
-      this.debug('Search completed', { key, resultCount: Array.isArray(results) ? results.length : 'N/A' });
+      this.debug('Search completed', {
+        key,
+        resultCount: Array.isArray(results) ? results.length : 'N/A',
+      });
       return results;
     } catch (error) {
       // Clean up on error

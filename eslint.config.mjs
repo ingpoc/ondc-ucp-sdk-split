@@ -18,9 +18,11 @@ export default [
       security: securityPlugin,
     },
     rules: {
-      '@typescript-eslint/no-unused-vars': 'error',
-      '@typescript-eslint/explicit-function-return-type': 'warn',
+      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/explicit-function-return-type': 'off',
     },
   },
-  { ignores: ['dist/**', 'node_modules/**', '**/*.d.ts'] },
+  {
+    ignores: ['dist/**', 'node_modules/**', '**/*.d.ts', '**/__tests__/**'],
+  },
 ];

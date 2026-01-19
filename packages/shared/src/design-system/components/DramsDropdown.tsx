@@ -101,12 +101,7 @@ const ITEM_SELECTED_STYLE: CSSProperties = {
 };
 
 const ARROW_SVG = (
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 256 256"
-    style={{ fill: 'rgb(252, 252, 250)' }}
-  >
+  <svg width="14" height="14" viewBox="0 0 256 256" style={{ fill: 'rgb(252, 252, 250)' }}>
     <path d="M128,168l-72-72a12,12,0,0,1,17-17l55,55,55-55a12,12,0,0,1,17,17Z" />
   </svg>
 );

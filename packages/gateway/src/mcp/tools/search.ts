@@ -18,16 +18,25 @@ import type { AsyncPoller } from '../../state/poller';
 const searchInputSchema = {
   category: z.string().describe('Product or service category (e.g., "grocery", "restaurant")'),
   query: z.string().optional().describe('Free-text search query'),
-  location: z.object({
-    latitude: z.number().min(-90).max(90).describe('Latitude coordinate'),
-    longitude: z.number().min(-180).max(180).describe('Longitude coordinate'),
-    radius: z.number().min(100).max(50000).optional().describe('Search radius in meters'),
-  }).optional().describe('Search location for nearby providers'),
-  preferences: z.object({
-    maxPrice: z.number().optional().describe('Maximum price filter'),
-    minRating: z.number().min(0).max(5).optional().describe('Minimum rating (0-5)'),
-    sortBy: z.enum(['price', 'rating', 'distance', 'relevance']).optional().describe('Sort order'),
-  }).optional().describe('Search preferences'),
+  location: z
+    .object({
+      latitude: z.number().min(-90).max(90).describe('Latitude coordinate'),
+      longitude: z.number().min(-180).max(180).describe('Longitude coordinate'),
+      radius: z.number().min(100).max(50000).optional().describe('Search radius in meters'),
+    })
+    .optional()
+    .describe('Search location for nearby providers'),
+  preferences: z
+    .object({
+      maxPrice: z.number().optional().describe('Maximum price filter'),
+      minRating: z.number().min(0).max(5).optional().describe('Minimum rating (0-5)'),
+      sortBy: z
+        .enum(['price', 'rating', 'distance', 'relevance'])
+        .optional()
+        .describe('Sort order'),
+    })
+    .optional()
+    .describe('Search preferences'),
   maxResults: z.number().min(1).max(100).optional().describe('Maximum results (default: 10)'),
   stream: z.boolean().optional().describe('Enable progressive disclosure (returns batches)'),
 };
@@ -36,20 +45,22 @@ const searchInputSchema = {
  * Output schema for ondc_search tool
  */
 const searchOutputSchema = {
-  items: z.array(z.object({
-    id: z.string(),
-    name: z.string(),
-    description: z.string().optional(),
-    price: z.object({
-      currency: z.string(),
-      value: z.string(),
-    }),
-    provider: z.object({
+  items: z.array(
+    z.object({
       id: z.string(),
       name: z.string(),
-    }),
-    category: z.string().optional(),
-  })),
+      description: z.string().optional(),
+      price: z.object({
+        currency: z.string(),
+        value: z.string(),
+      }),
+      provider: z.object({
+        id: z.string(),
+        name: z.string(),
+      }),
+      category: z.string().optional(),
+    })
+  ),
   totalCount: z.number(),
   transactionId: z.string(),
 };
@@ -133,17 +144,15 @@ function inputToUcpQuery(input: SearchInput): UCPSearchQuery {
  * @param server - MCP server instance
  * @param deps - Tool dependencies (client, state store, poller)
  */
-export function registerSearchTool(
-  server: McpServer,
-  deps: SearchToolDependencies
-): void {
+export function registerSearchTool(server: McpServer, deps: SearchToolDependencies): void {
   const { client, stateStore, poller, callbackTimeout = 30000 } = deps;
 
   server.registerTool(
     'ondc_search',
     {
       title: 'ONDC Search',
-      description: 'Search for products and services on the ONDC network. Set stream=true for progressive disclosure with batched results.',
+      description:
+        'Search for products and services on the ONDC network. Set stream=true for progressive disclosure with batched results.',
       inputSchema: searchInputSchema,
       outputSchema: searchOutputSchema,
     },

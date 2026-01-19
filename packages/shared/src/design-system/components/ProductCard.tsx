@@ -166,7 +166,11 @@ export function DramsProductCard({
       <div style={IMAGE_STYLE}>
         {badge && <span style={BADGE_STYLE}>{badge}</span>}
         {image ? (
-          <img src={image} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img
+            src={image}
+            alt={name}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
         ) : (
           <div style={PLACEHOLDER_STYLE} />
         )}
@@ -194,8 +198,14 @@ export function DramsProductCard({
               }}
               aria-label="Add to cart"
             >
-              <svg width="20" height="20" viewBox="0 0 256 256" fill="white" style={{ pointerEvents: 'none' }}>
-                <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 256 256"
+                fill="white"
+                style={{ pointerEvents: 'none' }}
+              >
+                <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" />
               </svg>
             </button>
           )}

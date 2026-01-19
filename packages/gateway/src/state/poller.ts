@@ -26,10 +26,7 @@ export class AsyncPoller {
     this.defaultTimeout = config.defaultTimeout ?? DEFAULT_TIMEOUT;
   }
 
-  async waitForCallback<T = unknown>(
-    transactionId: string,
-    timeout?: number
-  ): Promise<T> {
+  async waitForCallback<T = unknown>(transactionId: string, timeout?: number): Promise<T> {
     const actualTimeout = timeout ?? this.defaultTimeout;
     const startTime = Date.now();
 
@@ -54,14 +51,18 @@ export class AsyncPoller {
         return false;
       };
 
-      this.poll<T>(checkCallback, actualTimeout, startTime, `Timeout waiting for callback: ${transactionId}`, resolve, reject);
+      this.poll<T>(
+        checkCallback,
+        actualTimeout,
+        startTime,
+        `Timeout waiting for callback: ${transactionId}`,
+        resolve,
+        reject
+      );
     });
   }
 
-  async waitUntil<T = unknown>(
-    check: () => T | null | undefined,
-    timeout?: number
-  ): Promise<T> {
+  async waitUntil<T = unknown>(check: () => T | null | undefined, timeout?: number): Promise<T> {
     const actualTimeout = timeout ?? this.defaultTimeout;
     const startTime = Date.now();
 
@@ -77,7 +78,14 @@ export class AsyncPoller {
         return false;
       };
 
-      this.poll<T>(checkCondition, actualTimeout, startTime, 'Timeout waiting for condition', resolve, reject);
+      this.poll<T>(
+        checkCondition,
+        actualTimeout,
+        startTime,
+        'Timeout waiting for condition',
+        resolve,
+        reject
+      );
     });
   }
 
@@ -100,7 +108,10 @@ export class AsyncPoller {
       return;
     }
 
-    setTimeout(() => this.poll<T>(check, timeout, startTime, timeoutMessage, resolve, reject), this.pollInterval);
+    setTimeout(
+      () => this.poll<T>(check, timeout, startTime, timeoutMessage, resolve, reject),
+      this.pollInterval
+    );
   }
 
   getPollInterval(): number {

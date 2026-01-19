@@ -50,10 +50,7 @@ export function ucpToBecknIntent(query: UCPSearchQuery): BecknIntent {
 
     // Build GPS string for Beckn format (lat,lng)
     let gps: string | undefined;
-    if (
-      location.latitude !== undefined &&
-      location.longitude !== undefined
-    ) {
+    if (location.latitude !== undefined && location.longitude !== undefined) {
       gps = `${location.latitude},${location.longitude}`;
     }
 

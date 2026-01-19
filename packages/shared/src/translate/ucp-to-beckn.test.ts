@@ -45,7 +45,7 @@ describe('UCP to Beckn Translator', () => {
         query: 'restaurant',
         location: {
           latitude: 28.6139,
-          longitude: 77.2090,
+          longitude: 77.209,
         },
       };
 
@@ -80,7 +80,7 @@ describe('UCP to Beckn Translator', () => {
         query: 'cafe',
         location: {
           latitude: 28.6139,
-          longitude: 77.2090,
+          longitude: 77.209,
           radius: 5, // 5km
         },
       };
@@ -210,7 +210,7 @@ describe('UCP to Beckn Translator', () => {
         category: 'Electronics',
         location: {
           latitude: 28.6139,
-          longitude: 77.2090,
+          longitude: 77.209,
           city: 'New Delhi',
         },
         priceRange: { min: 10000, max: 20000 },

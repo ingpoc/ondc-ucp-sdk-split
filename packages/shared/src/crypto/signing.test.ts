@@ -3,12 +3,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import {
-  initCrypto,
-  generateKeyPair,
-  signMessage,
-  verifySignature,
-} from './index';
+import { initCrypto, generateKeyPair, signMessage, verifySignature } from './index';
 
 describe('Signing', () => {
   beforeEach(async () => {
@@ -97,11 +92,7 @@ describe('Signing', () => {
       const message = 'hello world';
       const fakeSignature = 'invalid_signature_base64';
 
-      const isValid = verifySignature(
-        message,
-        fakeSignature,
-        keyPair.publicKey
-      );
+      const isValid = verifySignature(message, fakeSignature, keyPair.publicKey);
 
       expect(isValid).toBe(false);
     });
@@ -109,16 +100,9 @@ describe('Signing', () => {
     it('should reject signature for different message', async () => {
       const keyPair = await generateKeyPair();
 
-      const signature = await signMessage(
-        'original message',
-        keyPair.privateKey
-      );
+      const signature = await signMessage('original message', keyPair.privateKey);
 
-      const isValid = verifySignature(
-        'different message',
-        signature,
-        keyPair.publicKey
-      );
+      const isValid = verifySignature('different message', signature, keyPair.publicKey);
 
       expect(isValid).toBe(false);
     });
@@ -129,11 +113,7 @@ describe('Signing', () => {
 
       const signature = await signMessage('message', keyPair1.privateKey);
 
-      const isValid = verifySignature(
-        'message',
-        signature,
-        keyPair2.publicKey
-      );
+      const isValid = verifySignature('message', signature, keyPair2.publicKey);
 
       expect(isValid).toBe(false);
     });

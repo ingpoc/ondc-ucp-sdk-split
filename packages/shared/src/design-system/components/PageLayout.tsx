@@ -99,9 +99,7 @@ export function PageLayout({
           {subtitle && <p style={SUBTITLE_STYLE}>{subtitle}</p>}
         </div>
       )}
-      <div style={contentStyle}>
-        {children}
-      </div>
+      <div style={contentStyle}>{children}</div>
     </div>
   );
 }
@@ -117,12 +115,14 @@ export interface PageHeaderProps {
 
 export function PageHeader({ title, subtitle, actions }: PageHeaderProps): JSX.Element {
   return (
-    <div style={{
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'flex-start',
-      marginBottom: SPACING.xl,
-    }}>
+    <div
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-start',
+        marginBottom: SPACING.xl,
+      }}
+    >
       <div>
         <h1 style={TITLE_STYLE}>{title}</h1>
         {subtitle && <p style={SUBTITLE_STYLE}>{subtitle}</p>}

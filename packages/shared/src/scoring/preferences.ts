@@ -28,7 +28,9 @@ export interface ScoringContext {
  * Default preference weights when not specified
  * These sum to 1.0 (excluding verifiedBonus which is additive)
  */
-const DEFAULT_WEIGHTS: Required<Omit<UCPSearchPreferences, 'verifiedBonus'>> & { verifiedBonus: number } = {
+const DEFAULT_WEIGHTS: Required<Omit<UCPSearchPreferences, 'verifiedBonus'>> & {
+  verifiedBonus: number;
+} = {
   priceWeight: 0.3,
   distanceWeight: 0.2,
   ratingWeight: 0.25,
@@ -40,7 +42,12 @@ const DEFAULT_WEIGHTS: Required<Omit<UCPSearchPreferences, 'verifiedBonus'>> & {
  * Weight keys for normalization
  */
 type WeightKey = 'priceWeight' | 'distanceWeight' | 'ratingWeight' | 'deliveryWeight';
-const WEIGHT_KEYS: WeightKey[] = ['priceWeight', 'distanceWeight', 'ratingWeight', 'deliveryWeight'];
+const WEIGHT_KEYS: WeightKey[] = [
+  'priceWeight',
+  'distanceWeight',
+  'ratingWeight',
+  'deliveryWeight',
+];
 
 /**
  * Normalized weights that sum to 1.0
@@ -120,7 +127,11 @@ export function normalizeWeights(userWeights: UCPSearchPreferences = {}): Normal
   }
 
   // If all weights provided but don't sum to 1.0, normalize them
-  if (providedCount === WEIGHT_KEYS.length && providedSum > 0 && Math.abs(providedSum - 1) > 0.001) {
+  if (
+    providedCount === WEIGHT_KEYS.length &&
+    providedSum > 0 &&
+    Math.abs(providedSum - 1) > 0.001
+  ) {
     for (const key of WEIGHT_KEYS) {
       result[key] = (providedWeights[key] ?? 0) / providedSum;
     }
@@ -143,19 +154,13 @@ function parsePrice(item: UCPItem): number | undefined {
  * Calculate distance between two coordinates using Haversine formula
  * @returns Distance in kilometers
  */
-function calculateDistance(
-  lat1: number,
-  lon1: number,
-  lat2: number,
-  lon2: number
-): number {
+function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371; // Earth's radius in km
   const dLat = toRad(lat2 - lat1);
   const dLon = toRad(lon2 - lon1);
   const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 }
@@ -210,12 +215,7 @@ function getDeliveryTimeMinutes(item: UCPItem): number | undefined {
  * @param max - Maximum value in range
  * @param invert - If true, lower values get higher scores
  */
-function normalize(
-  value: number,
-  min: number,
-  max: number,
-  invert = false
-): number {
+function normalize(value: number, min: number, max: number, invert = false): number {
   if (max === min) return invert ? 1 : 0.5;
   const normalized = (value - min) / (max - min);
   const clamped = Math.max(0, Math.min(1, normalized));
@@ -225,10 +225,7 @@ function normalize(
 /**
  * Calculate price score (lower price = higher score)
  */
-function calculatePriceScore(
-  item: UCPItem,
-  context: ScoringContext
-): number {
+function calculatePriceScore(item: UCPItem, context: ScoringContext): number {
   const price = parsePrice(item);
   if (price === undefined) return 0.5; // Neutral score if no price
 
@@ -241,10 +238,7 @@ function calculatePriceScore(
 /**
  * Calculate distance score (closer = higher score)
  */
-function calculateDistanceScore(
-  item: UCPItem,
-  context: ScoringContext
-): number {
+function calculateDistanceScore(item: UCPItem, context: ScoringContext): number {
   if (!context.userLocation?.latitude || !context.userLocation?.longitude) {
     return 0.5; // Neutral score if no user location
   }
@@ -277,10 +271,7 @@ function calculateRatingScore(item: UCPItem): number {
 /**
  * Calculate delivery speed score (faster = higher score)
  */
-function calculateDeliveryScore(
-  item: UCPItem,
-  context: ScoringContext
-): number {
+function calculateDeliveryScore(item: UCPItem, context: ScoringContext): number {
   const deliveryTime = getDeliveryTimeMinutes(item);
   if (deliveryTime === undefined) return 0.5; // Neutral score if no delivery info
 
@@ -345,10 +336,7 @@ export function scoreItem(
  * Build scoring context from a list of items
  * Calculates min/max values for normalization
  */
-export function buildScoringContext(
-  items: UCPItem[],
-  userLocation?: UCPLocation
-): ScoringContext {
+export function buildScoringContext(items: UCPItem[], userLocation?: UCPLocation): ScoringContext {
   const context: ScoringContext = { userLocation };
 
   const prices: number[] = [];

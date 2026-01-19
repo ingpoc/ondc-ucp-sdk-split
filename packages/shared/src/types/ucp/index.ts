@@ -16,18 +16,10 @@ export type {
 } from './common';
 
 // Search types
-export type {
-  UCPSearchPreferences,
-  UCPSearchQuery,
-} from './search';
+export type { UCPSearchPreferences, UCPSearchQuery } from './search';
 
 // Catalog types
-export type {
-  UCPCatalog,
-  UCPFulfillmentOption,
-  UCPItem,
-  UCPProvider,
-} from './catalog';
+export type { UCPCatalog, UCPFulfillmentOption, UCPItem, UCPProvider } from './catalog';
 
 // Session types
 export type {

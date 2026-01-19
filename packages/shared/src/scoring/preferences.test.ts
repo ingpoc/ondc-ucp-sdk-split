@@ -54,7 +54,12 @@ describe('scoreItem', () => {
       const expensiveItem = createItem({ price: { currency: 'INR', value: '500' } });
 
       const context: ScoringContext = { minPrice: 100, maxPrice: 500 };
-      const preferences: UCPSearchPreferences = { priceWeight: 1, distanceWeight: 0, ratingWeight: 0, deliveryWeight: 0 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 1,
+        distanceWeight: 0,
+        ratingWeight: 0,
+        deliveryWeight: 0,
+      };
 
       const cheapScore = scoreItem(cheapItem, preferences, context);
       const expensiveScore = scoreItem(expensiveItem, preferences, context);
@@ -65,7 +70,12 @@ describe('scoreItem', () => {
     it('should handle price.amount format', () => {
       const item = createItem({ price: { currency: 'INR', amount: 200 } });
       const context: ScoringContext = { minPrice: 100, maxPrice: 300 };
-      const preferences: UCPSearchPreferences = { priceWeight: 1, distanceWeight: 0, ratingWeight: 0, deliveryWeight: 0 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 1,
+        distanceWeight: 0,
+        ratingWeight: 0,
+        deliveryWeight: 0,
+      };
 
       const score = scoreItem(item, preferences, context);
       expect(score).toBeCloseTo(0.5, 1); // Middle of range
@@ -77,7 +87,12 @@ describe('scoreItem', () => {
       const highRated = createItem({ rating: { value: 4.5 } });
       const lowRated = createItem({ rating: { value: 2.0 } });
 
-      const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 0, ratingWeight: 1, deliveryWeight: 0 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 0,
+        distanceWeight: 0,
+        ratingWeight: 1,
+        deliveryWeight: 0,
+      };
 
       const highScore = scoreItem(highRated, preferences);
       const lowScore = scoreItem(lowRated, preferences);
@@ -91,7 +106,12 @@ describe('scoreItem', () => {
         provider: { id: 'p1', name: 'Provider', rating: { value: 4.0 } },
       });
 
-      const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 0, ratingWeight: 1, deliveryWeight: 0 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 0,
+        distanceWeight: 0,
+        ratingWeight: 1,
+        deliveryWeight: 0,
+      };
       const score = scoreItem(item, preferences);
 
       expect(score).toBeCloseTo(0.8, 1); // 4/5 = 0.8
@@ -99,7 +119,12 @@ describe('scoreItem', () => {
 
     it('should handle custom rating scale', () => {
       const item = createItem({ rating: { value: 8, max: 10 } });
-      const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 0, ratingWeight: 1, deliveryWeight: 0 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 0,
+        distanceWeight: 0,
+        ratingWeight: 1,
+        deliveryWeight: 0,
+      };
 
       const score = scoreItem(item, preferences);
       expect(score).toBeCloseTo(0.8, 1); // 8/10 = 0.8
@@ -119,7 +144,12 @@ describe('scoreItem', () => {
         userLocation: { latitude: 12.9716, longitude: 77.5946 }, // Bangalore
         maxDistance: 400,
       };
-      const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 1, ratingWeight: 0, deliveryWeight: 0 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 0,
+        distanceWeight: 1,
+        ratingWeight: 0,
+        deliveryWeight: 0,
+      };
 
       const closeScore = scoreItem(closeItem, preferences, context);
       const farScore = scoreItem(farItem, preferences, context);
@@ -141,7 +171,12 @@ describe('scoreItem', () => {
         userLocation: { latitude: 12.9716, longitude: 77.5946 },
         maxDistance: 50,
       };
-      const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 1, ratingWeight: 0, deliveryWeight: 0 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 0,
+        distanceWeight: 1,
+        ratingWeight: 0,
+        deliveryWeight: 0,
+      };
 
       const score = scoreItem(item, preferences, context);
       expect(score).toBeCloseTo(1, 1); // Same location = max score
@@ -152,7 +187,12 @@ describe('scoreItem', () => {
         location: { latitude: 12.9716, longitude: 77.5946 },
       });
 
-      const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 1, ratingWeight: 0, deliveryWeight: 0 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 0,
+        distanceWeight: 1,
+        ratingWeight: 0,
+        deliveryWeight: 0,
+      };
       const score = scoreItem(item, preferences);
 
       expect(score).toBeCloseTo(0.5, 1);
@@ -169,7 +209,12 @@ describe('scoreItem', () => {
       });
 
       const context: ScoringContext = { minDeliveryTime: 30, maxDeliveryTime: 120 };
-      const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 0, ratingWeight: 0, deliveryWeight: 1 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 0,
+        distanceWeight: 0,
+        ratingWeight: 0,
+        deliveryWeight: 1,
+      };
 
       const fastScore = scoreItem(fastItem, preferences, context);
       const slowScore = scoreItem(slowItem, preferences, context);
@@ -183,7 +228,12 @@ describe('scoreItem', () => {
       });
 
       const context: ScoringContext = { minDeliveryTime: 0, maxDeliveryTime: 180 };
-      const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 0, ratingWeight: 0, deliveryWeight: 1 };
+      const preferences: UCPSearchPreferences = {
+        priceWeight: 0,
+        distanceWeight: 0,
+        ratingWeight: 0,
+        deliveryWeight: 1,
+      };
 
       const score = scoreItem(item, preferences, context);
       expect(score).toBeCloseTo(0.5, 1); // 90min out of 180 = middle
@@ -236,11 +286,21 @@ describe('scoreItem', () => {
       const context: ScoringContext = { minPrice: 100, maxPrice: 100 };
 
       // Price-focused preferences
-      const pricePrefs: UCPSearchPreferences = { priceWeight: 0.8, ratingWeight: 0.2, distanceWeight: 0, deliveryWeight: 0 };
+      const pricePrefs: UCPSearchPreferences = {
+        priceWeight: 0.8,
+        ratingWeight: 0.2,
+        distanceWeight: 0,
+        deliveryWeight: 0,
+      };
       const priceScore = scoreItem(item, pricePrefs, context);
 
       // Rating-focused preferences
-      const ratingPrefs: UCPSearchPreferences = { priceWeight: 0.2, ratingWeight: 0.8, distanceWeight: 0, deliveryWeight: 0 };
+      const ratingPrefs: UCPSearchPreferences = {
+        priceWeight: 0.2,
+        ratingWeight: 0.8,
+        distanceWeight: 0,
+        deliveryWeight: 0,
+      };
       const ratingScore = scoreItem(item, ratingPrefs, context);
 
       // Both should be valid scores
@@ -305,7 +365,12 @@ describe('scoreAndSortItems', () => {
       createItem({ id: 'mid', rating: { value: 3.5 } }),
     ];
 
-    const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 0, ratingWeight: 1, deliveryWeight: 0 };
+    const preferences: UCPSearchPreferences = {
+      priceWeight: 0,
+      distanceWeight: 0,
+      ratingWeight: 1,
+      deliveryWeight: 0,
+    };
     const sorted = scoreAndSortItems(items, preferences);
 
     expect(sorted[0]?.id).toBe('high');
@@ -331,12 +396,17 @@ describe('scoreAndSortItems', () => {
       }),
       createItem({
         id: 'far',
-        location: { latitude: 19.0760, longitude: 72.8777 }, // Mumbai
+        location: { latitude: 19.076, longitude: 72.8777 }, // Mumbai
       }),
     ];
 
     const userLocation = { latitude: 12.9716, longitude: 77.5946 }; // Bangalore
-    const preferences: UCPSearchPreferences = { priceWeight: 0, distanceWeight: 1, ratingWeight: 0, deliveryWeight: 0 };
+    const preferences: UCPSearchPreferences = {
+      priceWeight: 0,
+      distanceWeight: 1,
+      ratingWeight: 0,
+      deliveryWeight: 0,
+    };
 
     const sorted = scoreAndSortItems(items, preferences, userLocation);
 
@@ -350,7 +420,9 @@ describe('normalizeWeights', () => {
    * Helper to calculate sum of core weights (excluding verifiedBonus)
    */
   function sumCoreWeights(weights: NormalizedWeights): number {
-    return weights.priceWeight + weights.distanceWeight + weights.ratingWeight + weights.deliveryWeight;
+    return (
+      weights.priceWeight + weights.distanceWeight + weights.ratingWeight + weights.deliveryWeight
+    );
   }
 
   describe('default weights', () => {

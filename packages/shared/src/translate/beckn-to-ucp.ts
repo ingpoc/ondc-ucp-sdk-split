@@ -161,9 +161,7 @@ function translateImages(images?: BecknImage[]): UCPImage[] {
     return [];
   }
 
-  return images
-    .map(translateImage)
-    .filter((img): img is UCPImage => img !== undefined);
+  return images.map(translateImage).filter((img): img is UCPImage => img !== undefined);
 }
 
 /**

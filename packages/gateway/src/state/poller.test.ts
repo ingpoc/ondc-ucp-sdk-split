@@ -115,9 +115,9 @@ describe('AsyncPoller', () => {
     });
 
     it('should reject on timeout', async () => {
-      await expect(
-        poller.waitUntil(() => null, 100)
-      ).rejects.toThrow('Timeout waiting for condition');
+      await expect(poller.waitUntil(() => null, 100)).rejects.toThrow(
+        'Timeout waiting for condition'
+      );
     });
 
     it('should resolve immediately if condition is already met', async () => {

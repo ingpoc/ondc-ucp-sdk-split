@@ -315,10 +315,7 @@ describe('WebhookServer', () => {
         message: {},
       };
 
-      await request(app)
-        .post('/on_search')
-        .send(message)
-        .set('Content-Type', 'application/json');
+      await request(app).post('/on_search').send(message).set('Content-Type', 'application/json');
 
       expect(handler1).toHaveBeenCalledWith(message);
       expect(handler2).toHaveBeenCalledWith(message);
@@ -520,7 +517,10 @@ describe('WebhookServer', () => {
       const response = await request(app)
         .post('/on_search')
         .set('Content-Type', 'application/json')
-        .set('Authorization', 'Signature keyId="bpp.example.com|key-1|ed25519",signature="invalid",created="2025-01-14T10:00:00Z"')
+        .set(
+          'Authorization',
+          'Signature keyId="bpp.example.com|key-1|ed25519",signature="invalid",created="2025-01-14T10:00:00Z"'
+        )
         .send(message);
 
       expect(response.status).toBe(401);
@@ -559,7 +559,10 @@ describe('WebhookServer', () => {
       const response = await request(app)
         .post('/on_search')
         .set('Content-Type', 'application/json')
-        .set('Authorization', 'Signature keyId="unknown.example.com|key-1|ed25519",signature="abc",created="2025-01-14T10:00:00Z"')
+        .set(
+          'Authorization',
+          'Signature keyId="unknown.example.com|key-1|ed25519",signature="abc",created="2025-01-14T10:00:00Z"'
+        )
         .send(message);
 
       expect(response.status).toBe(401);

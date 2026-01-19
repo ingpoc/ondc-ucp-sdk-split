@@ -27,32 +27,20 @@ async function getSodium() {
  * console.log('Signature:', signature);
  * ```
  */
-export async function signMessage(
-  message: string,
-  privateKey: string
-): Promise<string> {
+export async function signMessage(message: string, privateKey: string): Promise<string> {
   const sodium = await getSodium();
 
   // Convert message to bytes
   const messageBytes = sodium.from_string(message);
 
   // Decode private key from base64
-  const privateKeyBytes = sodium.from_base64(
-    privateKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const privateKeyBytes = sodium.from_base64(privateKey, sodium.base64_variants.ORIGINAL);
 
   // Sign using detached signature (returns only signature, not message+sig)
-  const signatureBytes = sodium.crypto_sign_detached(
-    messageBytes,
-    privateKeyBytes
-  );
+  const signatureBytes = sodium.crypto_sign_detached(messageBytes, privateKeyBytes);
 
   // Encode signature to base64
-  return sodium.to_base64(
-    signatureBytes,
-    sodium.base64_variants.ORIGINAL
-  );
+  return sodium.to_base64(signatureBytes, sodium.base64_variants.ORIGINAL);
 }
 
 /**
@@ -71,11 +59,7 @@ export async function signMessage(
  * console.log('Valid:', isValid); // true
  * ```
  */
-export function verifySignature(
-  message: string,
-  signature: string,
-  publicKey: string
-): boolean {
+export function verifySignature(message: string, signature: string, publicKey: string): boolean {
   try {
     const sodium = _sodium;
 
@@ -83,23 +67,13 @@ export function verifySignature(
     const messageBytes = sodium.from_string(message);
 
     // Decode signature from base64
-    const signatureBytes = sodium.from_base64(
-      signature,
-      sodium.base64_variants.ORIGINAL
-    );
+    const signatureBytes = sodium.from_base64(signature, sodium.base64_variants.ORIGINAL);
 
     // Decode public key from base64
-    const publicKeyBytes = sodium.from_base64(
-      publicKey,
-      sodium.base64_variants.ORIGINAL
-    );
+    const publicKeyBytes = sodium.from_base64(publicKey, sodium.base64_variants.ORIGINAL);
 
     // Verify signature
-    return sodium.crypto_sign_verify_detached(
-      signatureBytes,
-      messageBytes,
-      publicKeyBytes
-    );
+    return sodium.crypto_sign_verify_detached(signatureBytes, messageBytes, publicKeyBytes);
   } catch {
     return false;
   }

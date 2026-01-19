@@ -67,18 +67,12 @@ describe('SearchCache', () => {
     it('should return cache miss for different params', async () => {
       mockSearchFn.mockResolvedValue({ results: ['item1'] });
 
-      const result1 = await cache.getOrSet(
-        { category: 'grocery', query: 'rice' },
-        mockSearchFn
-      );
+      const result1 = await cache.getOrSet({ category: 'grocery', query: 'rice' }, mockSearchFn);
       expect(result1).toEqual({ results: ['item1'] });
 
       mockSearchFn.mockResolvedValue({ results: ['item2'] });
 
-      const result2 = await cache.getOrSet(
-        { category: 'grocery', query: 'wheat' },
-        mockSearchFn
-      );
+      const result2 = await cache.getOrSet({ category: 'grocery', query: 'wheat' }, mockSearchFn);
       expect(result2).toEqual({ results: ['item2'] });
       expect(mockSearchFn).toHaveBeenCalledTimes(2);
     });
@@ -86,18 +80,12 @@ describe('SearchCache', () => {
     it('should generate consistent cache keys regardless of param order', async () => {
       mockSearchFn.mockResolvedValue({ results: [] });
 
-      await cache.getOrSet(
-        { category: 'grocery', query: 'rice', maxResults: 10 },
-        mockSearchFn
-      );
+      await cache.getOrSet({ category: 'grocery', query: 'rice', maxResults: 10 }, mockSearchFn);
 
       mockSearchFn.mockClear();
 
       // Different order should hit cache
-      await cache.getOrSet(
-        { maxResults: 10, query: 'rice', category: 'grocery' },
-        mockSearchFn
-      );
+      await cache.getOrSet({ maxResults: 10, query: 'rice', category: 'grocery' }, mockSearchFn);
 
       expect(mockSearchFn).not.toHaveBeenCalled();
     });

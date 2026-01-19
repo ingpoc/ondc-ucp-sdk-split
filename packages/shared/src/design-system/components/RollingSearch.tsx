@@ -69,14 +69,14 @@ const SHADOW_LAYER_1 = {
   pointerEvents: 'none' as const,
   transition: 'left 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
   boxShadow:
-    'rgba(0, 0, 0, 0.247) 0.84px 0.84px 1.19px -0.625px, '
-    + 'rgba(0, 0, 0, 0.24) 1.99px 1.99px 2.81px -1.25px, '
-    + 'rgba(0, 0, 0, 0.23) 3.63px 3.63px 5.13px -1.875px, '
-    + 'rgba(0, 0, 0, 0.22) 6.04px 6.04px 8.54px -2.5px, '
-    + 'rgba(0, 0, 0, 0.2) 9.75px 9.75px 13.79px -3.125px, '
-    + 'rgba(0, 0, 0, 0.17) 15.96px 15.96px 22.57px -3.75px, '
-    + 'rgba(0, 0, 0, 0.114) 27.48px 27.48px 38.86px -4.375px, '
-    + 'rgba(0, 0, 0, 0) 50px 50px 70.71px -5px',
+    'rgba(0, 0, 0, 0.247) 0.84px 0.84px 1.19px -0.625px, ' +
+    'rgba(0, 0, 0, 0.24) 1.99px 1.99px 2.81px -1.25px, ' +
+    'rgba(0, 0, 0, 0.23) 3.63px 3.63px 5.13px -1.875px, ' +
+    'rgba(0, 0, 0, 0.22) 6.04px 6.04px 8.54px -2.5px, ' +
+    'rgba(0, 0, 0, 0.2) 9.75px 9.75px 13.79px -3.125px, ' +
+    'rgba(0, 0, 0, 0.17) 15.96px 15.96px 22.57px -3.75px, ' +
+    'rgba(0, 0, 0, 0.114) 27.48px 27.48px 38.86px -4.375px, ' +
+    'rgba(0, 0, 0, 0) 50px 50px 70.71px -5px',
 };
 
 const SHADOW_LAYER_1_EXPANDED = {
@@ -93,15 +93,15 @@ const SHADOW_LAYER_2 = {
   pointerEvents: 'none' as const,
   transition: 'left 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
   boxShadow:
-    'rgba(0, 0, 0, 0.208) 1.51px 0.2px 0.61px -0.53px, '
-    + 'rgba(0, 0, 0, 0.204) 3.58px 0.48px 1.45px -1.06px, '
-    + 'rgba(0, 0, 0, 0.2) 6.54px 0.87px 2.64px -1.59px, '
-    + 'rgba(0, 0, 0, 0.192) 10.87px 1.45px 4.38px -2.125px, '
-    + 'rgba(0, 0, 0, 0.176) 17.55px 2.34px 7.08px -2.66px, '
-    + 'rgba(0, 0, 0, 0.157) 28.72px 3.83px 11.59px -3.19px, '
-    + 'rgba(0, 0, 0, 0.118) 49.46px 6.59px 19.96px -3.72px, '
-    + 'rgba(0, 0, 0, 0.04) 90px 12px 36.32px -4.25px, '
-    + 'rgba(0, 0, 0, 0.25) 10px 10px 24px 0px',
+    'rgba(0, 0, 0, 0.208) 1.51px 0.2px 0.61px -0.53px, ' +
+    'rgba(0, 0, 0, 0.204) 3.58px 0.48px 1.45px -1.06px, ' +
+    'rgba(0, 0, 0, 0.2) 6.54px 0.87px 2.64px -1.59px, ' +
+    'rgba(0, 0, 0, 0.192) 10.87px 1.45px 4.38px -2.125px, ' +
+    'rgba(0, 0, 0, 0.176) 17.55px 2.34px 7.08px -2.66px, ' +
+    'rgba(0, 0, 0, 0.157) 28.72px 3.83px 11.59px -3.19px, ' +
+    'rgba(0, 0, 0, 0.118) 49.46px 6.59px 19.96px -3.72px, ' +
+    'rgba(0, 0, 0, 0.04) 90px 12px 36.32px -4.25px, ' +
+    'rgba(0, 0, 0, 0.25) 10px 10px 24px 0px',
 };
 
 const SHADOW_LAYER_2_EXPANDED = {
@@ -120,12 +120,12 @@ const ORANGE_BALL = {
   transition: 'left 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
   background: `radial-gradient(50% 50% at 29.1% 29.7%, ${DRAMS.orangeHighlight} 0%, ${DRAMS.orange} 100%)`,
   boxShadow:
-    'rgba(232, 61, 23, 0.35) 0px 0px 0px -0.75px inset, '
-    + 'rgba(232, 61, 23, 0.7) 0px 0px 0px -1.5px inset, '
-    + 'rgba(0, 0, 0, 0.25) -2px -1px 4px 0px inset, '
-    + 'rgba(204, 44, 16, 0.455) -0.66px -0.06px 0.53px -0.75px inset, '
-    + 'rgba(204, 44, 16, 0.475) -2.52px -0.23px 2.02px -1.5px inset, '
-    + 'rgba(204, 44, 16, 0.55) -11px -1px 8.84px -2.25px inset',
+    'rgba(232, 61, 23, 0.35) 0px 0px 0px -0.75px inset, ' +
+    'rgba(232, 61, 23, 0.7) 0px 0px 0px -1.5px inset, ' +
+    'rgba(0, 0, 0, 0.25) -2px -1px 4px 0px inset, ' +
+    'rgba(204, 44, 16, 0.455) -0.66px -0.06px 0.53px -0.75px inset, ' +
+    'rgba(204, 44, 16, 0.475) -2.52px -0.23px 2.02px -1.5px inset, ' +
+    'rgba(204, 44, 16, 0.55) -11px -1px 8.84px -2.25px inset',
 };
 
 const ORANGE_BALL_EXPANDED = {
@@ -144,7 +144,10 @@ const ICON_STYLE = {
   pointerEvents: 'none' as const,
 };
 
-export function RollingSearch({ onSearch, placeholder = 'Search products...' }: RollingSearchProps) {
+export function RollingSearch({
+  onSearch,
+  placeholder = 'Search products...',
+}: RollingSearchProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -194,24 +197,30 @@ export function RollingSearch({ onSearch, placeholder = 'Search products...' }: 
   return (
     <div style={{ ...CONTAINER_STYLE } as React.CSSProperties}>
       <div
-        style={{
-          ...GRAY_TRACK_STYLE,
-          ...(isExpanded ? GRAY_TRACK_EXPANDED : {}),
-        } as React.CSSProperties}
+        style={
+          {
+            ...GRAY_TRACK_STYLE,
+            ...(isExpanded ? GRAY_TRACK_EXPANDED : {}),
+          } as React.CSSProperties
+        }
       />
 
       <div
-        style={{
-          ...SHADOW_LAYER_1,
-          ...(isExpanded ? SHADOW_LAYER_1_EXPANDED : {}),
-        } as React.CSSProperties}
+        style={
+          {
+            ...SHADOW_LAYER_1,
+            ...(isExpanded ? SHADOW_LAYER_1_EXPANDED : {}),
+          } as React.CSSProperties
+        }
       />
 
       <div
-        style={{
-          ...SHADOW_LAYER_2,
-          ...(isExpanded ? SHADOW_LAYER_2_EXPANDED : {}),
-        } as React.CSSProperties}
+        style={
+          {
+            ...SHADOW_LAYER_2,
+            ...(isExpanded ? SHADOW_LAYER_2_EXPANDED : {}),
+          } as React.CSSProperties
+        }
       />
 
       <input
@@ -222,19 +231,23 @@ export function RollingSearch({ onSearch, placeholder = 'Search products...' }: 
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        style={{
-          ...INPUT_STYLE,
-          ...(isExpanded ? INPUT_VISIBLE : {}),
-        } as React.CSSProperties}
+        style={
+          {
+            ...INPUT_STYLE,
+            ...(isExpanded ? INPUT_VISIBLE : {}),
+          } as React.CSSProperties
+        }
       />
 
       <div
         onClick={handleToggle}
-        style={{
-          ...ORANGE_BALL,
-          ...(isExpanded ? ORANGE_BALL_EXPANDED : {}),
-          zIndex: 1,
-        } as React.CSSProperties}
+        style={
+          {
+            ...ORANGE_BALL,
+            ...(isExpanded ? ORANGE_BALL_EXPANDED : {}),
+            zIndex: 1,
+          } as React.CSSProperties
+        }
       >
         {/* Search Icon */}
         <svg

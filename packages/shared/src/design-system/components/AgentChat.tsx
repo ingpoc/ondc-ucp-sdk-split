@@ -179,9 +179,7 @@ function MessageBubble({ message }: { message: AgentChatMessage }) {
   if (message.type === 'user') {
     return (
       <div style={USER_MESSAGE_STYLE}>
-        <div style={USER_BUBBLE_STYLE}>
-          {message.content}
-        </div>
+        <div style={USER_BUBBLE_STYLE}>{message.content}</div>
       </div>
     );
   }
@@ -298,7 +296,7 @@ export function AgentChat({
       const userMessage: AgentChatMessage = {
         type: 'user',
         content: prompt,
-        timestamp: Date.now()
+        timestamp: Date.now(),
       };
 
       setMessages((prev) => [...prev, userMessage]);
@@ -309,7 +307,7 @@ export function AgentChat({
         const response = await fetch(`${API_BASE}${endpoint}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt, sessionId, context: {} })
+          body: JSON.stringify({ prompt, sessionId, context: {} }),
         });
 
         if (!response.ok) {
@@ -337,7 +335,7 @@ export function AgentChat({
         const errorMessage: AgentChatMessage = {
           type: 'result',
           subtype: 'error_during_execution',
-          errors: [error instanceof Error ? error.message : 'Unknown error']
+          errors: [error instanceof Error ? error.message : 'Unknown error'],
         };
         setMessages((prev) => [...prev, errorMessage]);
         onMessage?.(errorMessage);
@@ -366,19 +364,13 @@ export function AgentChat({
       {/* Header */}
       <div className="chat-header" style={HEADER_STYLE}>
         <span style={HEADER_TITLE_STYLE}>{title}</span>
-        {sessionId && (
-          <span style={SESSION_ID_STYLE}>
-            Session: {sessionId.slice(0, 8)}
-          </span>
-        )}
+        {sessionId && <span style={SESSION_ID_STYLE}>Session: {sessionId.slice(0, 8)}</span>}
       </div>
 
       {/* Messages */}
       <div className="chat-messages" style={MESSAGES_CONTAINER_STYLE}>
         {showEmptyState && messages.length === 0 && (
-          <div style={EMPTY_STATE_STYLE}>
-            {emptyStateMessage}
-          </div>
+          <div style={EMPTY_STATE_STYLE}>{emptyStateMessage}</div>
         )}
         {messages.map((message, index) => (
           <MessageBubble

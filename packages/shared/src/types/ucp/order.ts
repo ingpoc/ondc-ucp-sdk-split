@@ -3,18 +3,9 @@
  * Types for order lifecycle management
  */
 
-import type {
-  UCPAddress,
-  UCPMetadata,
-  UCPPrice,
-  UCPTimeRange,
-} from './common';
+import type { UCPAddress, UCPMetadata, UCPPrice, UCPTimeRange } from './common';
 import type { UCPProvider } from './catalog';
-import type {
-  UCPBuyer,
-  UCPPayment,
-  UCPQuote,
-} from './session';
+import type { UCPBuyer, UCPPayment, UCPQuote } from './session';
 
 /** Order object */
 export interface UCPOrder {

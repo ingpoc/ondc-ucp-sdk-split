@@ -46,9 +46,7 @@ function createSampleProvider(index: number): BecknProvider {
       name: `Test Provider ${index}`,
       short_desc: `Quality products from Provider ${index}`,
       long_desc: `A trusted provider serving customers with high-quality products.`,
-      images: [
-        { url: `https://example.com/provider-${index}.png` },
-      ],
+      images: [{ url: `https://example.com/provider-${index}.png` }],
     },
     locations: [
       {
@@ -112,11 +110,7 @@ function createDefaultCatalog(): BecknCatalog {
       name: 'Mock ONDC Gateway',
       short_desc: 'Mock gateway for testing',
     },
-    'bpp/providers': [
-      createSampleProvider(1),
-      createSampleProvider(2),
-      createSampleProvider(3),
-    ],
+    'bpp/providers': [createSampleProvider(1), createSampleProvider(2), createSampleProvider(3)],
   };
 }
 
@@ -367,9 +361,7 @@ export class MockGateway {
  * Create and start a mock gateway
  * Convenience function for quick setup in tests
  */
-export async function createMockGateway(
-  config?: MockGatewayConfig
-): Promise<MockGateway> {
+export async function createMockGateway(config?: MockGatewayConfig): Promise<MockGateway> {
   const gateway = new MockGateway(config);
   await gateway.start();
   return gateway;

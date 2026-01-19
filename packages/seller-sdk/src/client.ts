@@ -30,11 +30,13 @@ function generateUniqueId(prefix: 'txn' | 'msg'): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`;
 }
 
-function mapItemsToOrderItems(items: Array<{
-  id: string;
-  quantity?: number;
-  fulfillmentId?: string;
-}>) {
+function mapItemsToOrderItems(
+  items: Array<{
+    id: string;
+    quantity?: number;
+    fulfillmentId?: string;
+  }>
+) {
   return items.map((item) => ({
     id: item.id,
     quantity: item.quantity ? { count: item.quantity } : undefined,
@@ -314,9 +316,7 @@ export class SellerClient {
         order: {
           provider: { id: params.providerId },
           items: orderItems,
-          fulfillments: params.fulfillmentId
-            ? [{ id: params.fulfillmentId }]
-            : undefined,
+          fulfillments: params.fulfillmentId ? [{ id: params.fulfillmentId }] : undefined,
         },
       },
     };
@@ -372,9 +372,7 @@ export class SellerClient {
                 status: params.payment.status,
               }
             : undefined,
-          fulfillments: params.fulfillmentId
-            ? [{ id: params.fulfillmentId }]
-            : undefined,
+          fulfillments: params.fulfillmentId ? [{ id: params.fulfillmentId }] : undefined,
         },
       },
     };
@@ -432,9 +430,7 @@ export class SellerClient {
                 status: params.payment.status,
               }
             : undefined,
-          fulfillments: params.fulfillmentId
-            ? [{ id: params.fulfillmentId }]
-            : undefined,
+          fulfillments: params.fulfillmentId ? [{ id: params.fulfillmentId }] : undefined,
         },
       },
     };

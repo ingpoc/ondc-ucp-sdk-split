@@ -37,9 +37,7 @@ export function normalizePrice(
   const valueStr = String(value).trim();
 
   // Remove currency symbols and commas
-  const cleaned = valueStr
-    .replace(/[₹$€£¥,]/g, '')
-    .trim();
+  const cleaned = valueStr.replace(/[₹$€£¥,]/g, '').trim();
 
   // Validate it's a number
   const num = parseFloat(cleaned);
@@ -196,15 +194,7 @@ export function parseDuration(duration: string | null | undefined): number {
     return 0;
   }
 
-  const [
-    ,
-    years,
-    months,
-    days,
-    hours,
-    minutes,
-    seconds,
-  ] = match;
+  const [, years, months, days, hours, minutes, seconds] = match;
 
   let total = 0;
 

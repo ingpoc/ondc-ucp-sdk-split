@@ -67,7 +67,7 @@ export class ONDCClient {
       timeout: config.timeout ?? 30000,
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json',
+        Accept: 'application/json',
       },
     });
   }
@@ -117,11 +117,7 @@ export class ONDCClient {
         keyId: this.keyId,
       };
 
-      const authHeader = await buildAuthHeader(
-        this.subscriberId,
-        this.privateKey,
-        authRequest
-      );
+      const authHeader = await buildAuthHeader(this.subscriberId, this.privateKey, authRequest);
 
       // Make request with auth header
       const config: AxiosRequestConfig = {
@@ -150,11 +146,7 @@ export class ONDCClient {
         keyId: this.keyId,
       };
 
-      const authHeader = await buildAuthHeader(
-        this.subscriberId,
-        this.privateKey,
-        authRequest
-      );
+      const authHeader = await buildAuthHeader(this.subscriberId, this.privateKey, authRequest);
 
       // Make request with auth header
       const config: AxiosRequestConfig = {

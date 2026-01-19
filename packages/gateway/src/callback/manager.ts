@@ -36,21 +36,14 @@ export class CallbackManager {
   /**
    * Register pending request
    */
-  registerRequest(
-    transactionId: string,
-    type: string,
-    data?: unknown
-  ): void {
+  registerRequest(transactionId: string, type: string, data?: unknown): void {
     this.stateStore.set(transactionId, { type, data });
   }
 
   /**
    * Wait for callback result
    */
-  async waitForCallback<T = BecknMessage>(
-    transactionId: string,
-    timeout?: number
-  ): Promise<T> {
+  async waitForCallback<T = BecknMessage>(transactionId: string, timeout?: number): Promise<T> {
     return this.poller.waitForCallback<T>(transactionId, timeout);
   }
 
@@ -96,10 +89,7 @@ export class CallbackManager {
   /**
    * Register one-time handler for transaction
    */
-  onTransaction(
-    transactionId: string,
-    handler: (message: BecknMessage) => void
-  ): void {
+  onTransaction(transactionId: string, handler: (message: BecknMessage) => void): void {
     if (!this.pendingCallbacks.has(transactionId)) {
       this.pendingCallbacks.set(transactionId, []);
     }

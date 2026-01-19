@@ -10,9 +10,7 @@ import { app } from '../index.js';
 describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
   describe('GET /api/seller/orders', () => {
     it('should list seller orders', async () => {
-      const response = await request(app)
-        .get('/api/seller/orders')
-        .expect(200);
+      const response = await request(app).get('/api/seller/orders').expect(200);
 
       expect(response.body).toHaveProperty('success', true);
       expect(response.body).toHaveProperty('orders');
@@ -21,9 +19,7 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
     });
 
     it('should support status filter', async () => {
-      const response = await request(app)
-        .get('/api/seller/orders?status=created')
-        .expect(200);
+      const response = await request(app).get('/api/seller/orders?status=created').expect(200);
 
       expect(response.body).toHaveProperty('success', true);
       expect(Array.isArray(response.body.orders)).toBe(true);
@@ -35,9 +31,7 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
     });
 
     it('should support limit parameter', async () => {
-      const response = await request(app)
-        .get('/api/seller/orders?limit=5')
-        .expect(200);
+      const response = await request(app).get('/api/seller/orders?limit=5').expect(200);
 
       expect(response.body).toHaveProperty('success', true);
       expect(response.body.orders.length).toBeLessThanOrEqual(5);
@@ -46,28 +40,22 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
   describe('GET /api/seller/orders/:id', () => {
     it('should return 404 for non-existent order', async () => {
-      const response = await request(app)
-        .get('/api/seller/orders/non-existent')
-        .expect(404);
+      const response = await request(app).get('/api/seller/orders/non-existent').expect(404);
 
       expect(response.body).toHaveProperty('error');
     });
 
     it('should return order details for valid order', async () => {
       // First create an order via buyer API
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-001',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-001',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
 
-        const response = await request(app)
-          .get(`/api/seller/orders/${orderId}`)
-          .expect(200);
+        const response = await request(app).get(`/api/seller/orders/${orderId}`).expect(200);
 
         expect(response.body).toHaveProperty('success', true);
         expect(response.body).toHaveProperty('order');
@@ -87,12 +75,10 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should accept order with created status', async () => {
       // Create an order first
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-002',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-002',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
@@ -110,19 +96,15 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should reject accepting already accepted order', async () => {
       // Create and accept an order
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-003',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-003',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
 
-        await request(app)
-          .post(`/api/seller/orders/${orderId}/accept`)
-          .expect(200);
+        await request(app).post(`/api/seller/orders/${orderId}/accept`).expect(200);
 
         // Try to accept again
         const response = await request(app)
@@ -146,12 +128,10 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should reject order with created status', async () => {
       // Create an order first
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-004',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-004',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
@@ -173,12 +153,10 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should support default rejection reason', async () => {
       // Create an order first
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-005',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-005',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
@@ -195,12 +173,10 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should reject rejecting already processed order', async () => {
       // Create and reject an order
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-006',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-006',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
@@ -233,19 +209,15 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should dispatch accepted order', async () => {
       // Create and accept an order
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-007',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-007',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
 
-        await request(app)
-          .post(`/api/seller/orders/${orderId}/accept`)
-          .expect(200);
+        await request(app).post(`/api/seller/orders/${orderId}/accept`).expect(200);
 
         const trackingId = 'TRACK-12345';
         const providerName = 'DelhiCourier';
@@ -268,19 +240,15 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should use default tracking ID if not provided', async () => {
       // Create and accept an order
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-008',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-008',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
 
-        await request(app)
-          .post(`/api/seller/orders/${orderId}/accept`)
-          .expect(200);
+        await request(app).post(`/api/seller/orders/${orderId}/accept`).expect(200);
 
         const response = await request(app)
           .post(`/api/seller/orders/${orderId}/dispatch`)
@@ -295,12 +263,10 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should reject dispatching created order', async () => {
       // Create an order without accepting
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-009',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-009',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
@@ -319,12 +285,10 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
   describe('Order state transitions', () => {
     it('should support full order lifecycle: created -> accepted -> shipped', async () => {
       // Create order
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-010',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-010',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;
@@ -350,12 +314,10 @@ describe('Seller Orders API (SDK-SELLER-ORDERS-001)', () => {
 
     it('should support rejection lifecycle: created -> cancelled', async () => {
       // Create order
-      const createResponse = await request(app)
-        .post('/api/orders/create')
-        .send({
-          sessionId: 'test-session-seller-011',
-          paymentMethod: 'cod',
-        });
+      const createResponse = await request(app).post('/api/orders/create').send({
+        sessionId: 'test-session-seller-011',
+        paymentMethod: 'cod',
+      });
 
       if (createResponse.status === 200) {
         const orderId = createResponse.body.order.id;

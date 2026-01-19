@@ -80,9 +80,7 @@ export function DramsTabGroup({
             }}
           >
             {option.label}
-            {option.count !== undefined && (
-              <span style={TAB_COUNT_STYLE}>({option.count})</span>
-            )}
+            {option.count !== undefined && <span style={TAB_COUNT_STYLE}>({option.count})</span>}
           </button>
         );
       })}

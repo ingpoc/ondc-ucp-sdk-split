@@ -3,12 +3,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import {
-  initCrypto,
-  generateKeyPair,
-  buildAuthHeader,
-  parseAuthHeader,
-} from './index';
+import { initCrypto, generateKeyPair, buildAuthHeader, parseAuthHeader } from './index';
 
 describe('ONDC Auth Header', () => {
   let testKeyPair: Awaited<ReturnType<typeof generateKeyPair>>;
@@ -151,7 +146,8 @@ describe('ONDC Auth Header', () => {
       });
 
       // Expected format: Signature keyId="{subscriberId}|{keyId}|ed25519",signature="{sig}",created="{timestamp}"
-      const expectedFormat = /^Signature keyId="[^"]+\|[^"]+\|ed25519",signature="[^"]+",created="[^"]+"$/;
+      const expectedFormat =
+        /^Signature keyId="[^"]+\|[^"]+\|ed25519",signature="[^"]+",created="[^"]+"$/;
 
       expect(header).toMatch(expectedFormat);
     });
@@ -159,7 +155,8 @@ describe('ONDC Auth Header', () => {
 
   describe('parseAuthHeader', () => {
     it('should parse valid auth header', () => {
-      const header = 'Signature keyId="ondc.example.com|key-1|ed25519",signature="abcd1234",created="2025-01-14T10:30:00.000Z"';
+      const header =
+        'Signature keyId="ondc.example.com|key-1|ed25519",signature="abcd1234",created="2025-01-14T10:30:00.000Z"';
 
       const parsed = parseAuthHeader(header);
 
@@ -193,7 +190,8 @@ describe('ONDC Auth Header', () => {
     });
 
     it('should handle whitespace in header', () => {
-      const header = 'Signature keyId="ondc.example.com|key-1|ed25519", signature="abcd1234" , created="2025-01-14T10:30:00.000Z"';
+      const header =
+        'Signature keyId="ondc.example.com|key-1|ed25519", signature="abcd1234" , created="2025-01-14T10:30:00.000Z"';
 
       const parsed = parseAuthHeader(header);
 

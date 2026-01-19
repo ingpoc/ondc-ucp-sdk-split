@@ -149,12 +149,9 @@ describe('Cart API endpoints', () => {
   });
 
   it('DELETE /api/cart/:itemId - should remove item from cart', async () => {
-    const response = await fetch(
-      `${API_BASE}/api/cart/${sampleItem.id}?sessionId=${sessionId}`,
-      {
-        method: 'DELETE',
-      }
-    );
+    const response = await fetch(`${API_BASE}/api/cart/${sampleItem.id}?sessionId=${sessionId}`, {
+      method: 'DELETE',
+    });
 
     expect(response.status).toBe(200);
 
@@ -165,12 +162,9 @@ describe('Cart API endpoints', () => {
   });
 
   it('DELETE /api/cart/:itemId - should return 404 for non-existent item', async () => {
-    const response = await fetch(
-      `${API_BASE}/api/cart/non-existent-item?sessionId=${sessionId}`,
-      {
-        method: 'DELETE',
-      }
-    );
+    const response = await fetch(`${API_BASE}/api/cart/non-existent-item?sessionId=${sessionId}`, {
+      method: 'DELETE',
+    });
 
     expect(response.status).toBe(404);
 
@@ -507,4 +501,3 @@ describe('Checkout API endpoint (SDK-BUYER-CART-003)', () => {
     expect(parseFloat(data.quote!.total.value!)).toBe(168);
   });
 });
-

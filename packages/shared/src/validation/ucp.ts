@@ -31,24 +31,25 @@ export const UCPAddressSchema = z.object({
 });
 
 /** UCP Contact schema */
-export const UCPContactSchema = z.object({
-  phone: z.string().optional(),
-  email: z.string().email().optional(),
-}).refine(
-  (data) => data.phone || data.email,
-  'At least one of phone or email is required'
-);
+export const UCPContactSchema = z
+  .object({
+    phone: z.string().optional(),
+    email: z.string().email().optional(),
+  })
+  .refine((data) => data.phone || data.email, 'At least one of phone or email is required');
 
 /** UCP Location schema */
-export const UCPLocationSchema = z.object({
-  address: UCPAddressSchema.optional(),
-  gps: z.string().optional(),
-  city: z.string().optional(),
-  country: z.string().optional(),
-}).refine(
-  (data) => data.address || data.gps || data.city,
-  'At least one location field is required'
-);
+export const UCPLocationSchema = z
+  .object({
+    address: UCPAddressSchema.optional(),
+    gps: z.string().optional(),
+    city: z.string().optional(),
+    country: z.string().optional(),
+  })
+  .refine(
+    (data) => data.address || data.gps || data.city,
+    'At least one location field is required'
+  );
 
 /**
  * UCP Rating schema
@@ -71,26 +72,30 @@ export const UCPSearchPreferencesSchema = z.object({
 });
 
 /** UCP Search Query schema */
-export const UCPSearchQuerySchema = z.object({
-  text: z.string().optional(),
-  category: z.string().optional(),
-  location: UCPLocationSchema.optional(),
-  limit: z.number().positive().max(100).optional(),
-  offset: z.number().nonnegative().optional(),
-  priceRange: z.object({
-    min: z.number().nonnegative().optional(),
-    max: z.number().positive().optional(),
-  }).optional(),
-  brand: z.string().optional(),
-  minRating: z.number().min(0).max(5).optional(),
-  deliverySpeed: z.enum(['express', 'standard', 'any']).optional(),
-  filters: z.record(z.union([z.string(), z.number(), z.boolean()])).optional(),
-  preferences: UCPSearchPreferencesSchema.optional(),
-  metadata: z.record(z.any()).optional(),
-}).refine(
-  (data) => data.text || data.category || data.brand,
-  'At least one of text, category, or brand is required'
-);
+export const UCPSearchQuerySchema = z
+  .object({
+    text: z.string().optional(),
+    category: z.string().optional(),
+    location: UCPLocationSchema.optional(),
+    limit: z.number().positive().max(100).optional(),
+    offset: z.number().nonnegative().optional(),
+    priceRange: z
+      .object({
+        min: z.number().nonnegative().optional(),
+        max: z.number().positive().optional(),
+      })
+      .optional(),
+    brand: z.string().optional(),
+    minRating: z.number().min(0).max(5).optional(),
+    deliverySpeed: z.enum(['express', 'standard', 'any']).optional(),
+    filters: z.record(z.union([z.string(), z.number(), z.boolean()])).optional(),
+    preferences: UCPSearchPreferencesSchema.optional(),
+    metadata: z.record(z.any()).optional(),
+  })
+  .refine(
+    (data) => data.text || data.category || data.brand,
+    'At least one of text, category, or brand is required'
+  );
 
 /**
  * Validate UCP search query

@@ -208,15 +208,27 @@ describe('Beckn to UCP Translator', () => {
                 id: 'provider-1',
                 descriptor: { name: 'Store A' },
                 items: [
-                  { id: 'item-1', descriptor: { name: 'Product A' }, price: { currency: 'INR', value: '100' } },
-                  { id: 'item-2', descriptor: { name: 'Product B' }, price: { currency: 'INR', value: '200' } },
+                  {
+                    id: 'item-1',
+                    descriptor: { name: 'Product A' },
+                    price: { currency: 'INR', value: '100' },
+                  },
+                  {
+                    id: 'item-2',
+                    descriptor: { name: 'Product B' },
+                    price: { currency: 'INR', value: '200' },
+                  },
                 ],
               },
               {
                 id: 'provider-2',
                 descriptor: { name: 'Store B' },
                 items: [
-                  { id: 'item-3', descriptor: { name: 'Product C' }, price: { currency: 'INR', value: '300' } },
+                  {
+                    id: 'item-3',
+                    descriptor: { name: 'Product C' },
+                    price: { currency: 'INR', value: '300' },
+                  },
                 ],
               },
             ],

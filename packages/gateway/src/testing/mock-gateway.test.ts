@@ -103,7 +103,7 @@ describe('MockGateway', () => {
         }),
       });
 
-      const data = await response.json() as MockGatewayResponse;
+      const data = (await response.json()) as MockGatewayResponse;
 
       expect(response.status).toBe(200);
       expect(data.message.ack.status).toBe('ACK');
@@ -122,7 +122,7 @@ describe('MockGateway', () => {
         }),
       });
 
-      const data = await response.json() as MockGatewayResponse;
+      const data = (await response.json()) as MockGatewayResponse;
 
       expect(response.status).toBe(400);
       expect(data.message.ack.status).toBe('NACK');
@@ -164,7 +164,7 @@ describe('MockGateway', () => {
         }),
       });
 
-      const data = await response.json() as MockGatewayResponse;
+      const data = (await response.json()) as MockGatewayResponse;
 
       expect(response.status).toBe(200);
       expect(data.message.ack.status).toBe('ACK');
@@ -194,7 +194,7 @@ describe('MockGateway', () => {
         }),
       });
 
-      const data = await response.json() as MockGatewayResponse;
+      const data = (await response.json()) as MockGatewayResponse;
 
       expect(response.status).toBe(200);
       expect(data.message.ack.status).toBe('ACK');
@@ -224,7 +224,7 @@ describe('MockGateway', () => {
         }),
       });
 
-      const data = await response.json() as MockGatewayResponse;
+      const data = (await response.json()) as MockGatewayResponse;
 
       expect(response.status).toBe(200);
       expect(data.message.ack.status).toBe('ACK');
@@ -239,7 +239,7 @@ describe('MockGateway', () => {
 
     it('should return healthy status', async () => {
       const response = await fetch(`${gateway.getBaseUrl()}/health`);
-      const data = await response.json() as HealthResponse;
+      const data = (await response.json()) as HealthResponse;
 
       expect(response.status).toBe(200);
       expect(data.status).toBe('healthy');
@@ -251,11 +251,13 @@ describe('MockGateway', () => {
     it('should allow custom catalog', async () => {
       const customCatalog: BecknCatalog = {
         'bpp/descriptor': { name: 'Custom Gateway' },
-        'bpp/providers': [{
-          id: 'custom-provider',
-          descriptor: { name: 'Custom Provider' },
-          items: [],
-        }],
+        'bpp/providers': [
+          {
+            id: 'custom-provider',
+            descriptor: { name: 'Custom Provider' },
+            items: [],
+          },
+        ],
       };
 
       gateway = new MockGateway({ catalog: customCatalog });
@@ -344,7 +346,7 @@ describe('MockGateway', () => {
       await gateway.start();
 
       const response = await fetch(`${gateway.getBaseUrl()}/custom`);
-      const data = await response.json() as CustomResponse;
+      const data = (await response.json()) as CustomResponse;
 
       expect(data.custom).toBe(true);
     });

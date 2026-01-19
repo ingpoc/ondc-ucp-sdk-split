@@ -6,26 +6,26 @@
 // Color Palette - DRAMS (Aesthetic, Little Design, Honest)
 export const COLORS = {
   // Backgrounds - Clean, unobtrusive
-  bgPage: '#ffffff',       // Pure white page
-  bgCard: '#ffffff',       // White cards
+  bgPage: '#ffffff', // Pure white page
+  bgCard: '#ffffff', // White cards
   bgSubtle: 'rgb(238, 238, 238)', // Gray track (DRAMS)
-  bgHover: 'rgb(232, 232, 232)',  // Gray hover (DRAMS)
+  bgHover: 'rgb(232, 232, 232)', // Gray hover (DRAMS)
 
   // Text - Clear hierarchy
-  textPrimary: '#333',     // DRAMS primary text
-  textSecondary: '#666',   // DRAMS secondary text
-  textMuted: '#999',       // DRAMS muted text
-  textDisabled: '#ccc',    // Disabled state
+  textPrimary: '#333', // DRAMS primary text
+  textSecondary: '#666', // DRAMS secondary text
+  textMuted: '#999', // DRAMS muted text
+  textDisabled: '#ccc', // Disabled state
 
   // Borders - Minimal, unobtrusive
-  border: 'rgba(0,0,0,0.08)',     // Subtle border
+  border: 'rgba(0,0,0,0.08)', // Subtle border
   borderSubtle: 'rgba(0,0,0,0.04)', // Very subtle
 
   // Semantic (Honest, Thorough)
-  success: '#10b981',      // emerald-500
-  warning: '#f59e0b',      // amber-500
-  error: '#ef4444',        // red-500
-  info: '#3b82f6',         // blue-500
+  success: '#10b981', // emerald-500
+  warning: '#f59e0b', // amber-500
+  error: '#ef4444', // red-500
+  info: '#3b82f6', // blue-500
 } as const;
 
 // DRAMS Signature Colors (Dieter Rams: Innovative, Aesthetic, Honest)
@@ -75,7 +75,13 @@ export const TYPOGRAPHY = {
   bodySmall: { fontSize: '13px', fontWeight: 400, lineHeight: 1.4 },
 
   // Label - DRAMS uppercase style
-  label: { fontSize: '13px', fontWeight: 500, lineHeight: 1.5, textTransform: 'uppercase' as const, letterSpacing: '1px' },
+  label: {
+    fontSize: '13px',
+    fontWeight: 500,
+    lineHeight: 1.5,
+    textTransform: 'uppercase' as const,
+    letterSpacing: '1px',
+  },
 
   // Navigation
   nav: { fontSize: '14px', fontWeight: 400, lineHeight: 1.5 },
@@ -210,14 +216,14 @@ export const EMPTY_STATE = {
     borderRadius: RADIUS.lg,
   },
   title: {
-  ...TYPOGRAPHY.h3,
-  color: COLORS.textPrimary,
-  margin: `0 0 ${SPACING.md} 0`,
+    ...TYPOGRAPHY.h3,
+    color: COLORS.textPrimary,
+    margin: `0 0 ${SPACING.md} 0`,
   },
   message: {
-  ...TYPOGRAPHY.body,
-  color: COLORS.textSecondary,
-  margin: `0 0 ${SPACING.xl} 0`,
+    ...TYPOGRAPHY.body,
+    color: COLORS.textSecondary,
+    margin: `0 0 ${SPACING.xl} 0`,
   },
   cta: {
     ...BUTTON.primary,

@@ -3,12 +3,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import {
-  initCrypto,
-  generateKeyPair,
-  generateKeyPairFromSeed,
-  getPublicKey,
-} from './keys';
+import { initCrypto, generateKeyPair, generateKeyPairFromSeed, getPublicKey } from './keys';
 
 describe('Key Generation', () => {
   beforeEach(async () => {

@@ -4,11 +4,7 @@
  */
 
 import { z } from 'zod';
-import {
-  GatewayConfigSchema,
-  type GatewayConfig,
-  type PartialGatewayConfig,
-} from './schema';
+import { GatewayConfigSchema, type GatewayConfig, type PartialGatewayConfig } from './schema';
 
 /**
  * Environment variable names for configuration
@@ -27,9 +23,7 @@ export const EnvVars = {
  */
 export class ConfigValidationError extends Error {
   constructor(public readonly errors: z.ZodError) {
-    const errorMessages = errors.errors
-      .map((e) => `${e.path.join('.')}: ${e.message}`)
-      .join(', ');
+    const errorMessages = errors.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join(', ');
     super(`Configuration validation failed: ${errorMessages}`);
     this.name = 'ConfigValidationError';
   }
@@ -126,9 +120,7 @@ export function loadConfig(): GatewayConfig {
  * });
  * ```
  */
-export function loadConfigWithOverrides(
-  overrides: PartialGatewayConfig
-): GatewayConfig {
+export function loadConfigWithOverrides(overrides: PartialGatewayConfig): GatewayConfig {
   const baseConfig: Record<string, string | undefined> = {
     gatewayUrl: getRequiredEnv(EnvVars.GATEWAY_URL),
     registryUrl: getRequiredEnv(EnvVars.REGISTRY_URL),

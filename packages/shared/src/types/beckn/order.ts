@@ -4,12 +4,7 @@
  */
 
 import type { BecknContext } from './context';
-import type {
-  BecknBilling,
-  BecknFulfillment,
-  BecknPayment,
-  BecknQuote,
-} from './catalog';
+import type { BecknBilling, BecknFulfillment, BecknPayment, BecknQuote } from './catalog';
 import type { BecknError, BecknTagGroup } from './common';
 
 /** Order item with quantity */

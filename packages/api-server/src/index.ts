@@ -1,6 +1,12 @@
 import express, { type Express, type Request, type Response } from 'express';
 import cors from 'cors';
-import type { BecknOnSearchResponse, UCPSearchPreferences, UCPLocation, BecknItem, BecknCatalog } from '@ondc-sdk/shared';
+import type {
+  BecknOnSearchResponse,
+  UCPSearchPreferences,
+  UCPLocation,
+  BecknItem,
+  BecknCatalog,
+} from '@ondc-sdk/shared';
 
 import { MockGateway, type MockGatewayConfig } from '@ondc-sdk/gateway';
 import { StateStore } from '@ondc-sdk/gateway';
@@ -73,13 +79,16 @@ const ordersStore = new StateStore({ ttl: ORDERS_TTL });
 const getMockCatalog = (): BecknCatalog => {
   // The MockGateway has an internal catalog that's accessible via its config
   // For now, we'll return a default catalog that can be updated
-  return mockGateway.getApp().get('catalog') || mockGateway['config']?.catalog || {
-    'bpp/descriptor': {
-      name: 'Mock ONDC Gateway',
-      short_desc: 'Mock gateway for realistic testing',
-    },
-    'bpp/providers': [],
-  };
+  return (
+    mockGateway.getApp().get('catalog') ||
+    mockGateway['config']?.catalog || {
+      'bpp/descriptor': {
+        name: 'Mock ONDC Gateway',
+        short_desc: 'Mock gateway for realistic testing',
+      },
+      'bpp/providers': [],
+    }
+  );
 };
 
 // Get the first provider's items array from MockGateway catalog
@@ -173,12 +182,16 @@ app.get('/api/search', async (req: Request, res: Response) => {
 
     // Build UCP preferences
     const ucpPreferences: UCPSearchPreferences = preferences
-      ? (typeof preferences === 'string' ? JSON.parse(preferences) : preferences)
+      ? typeof preferences === 'string'
+        ? JSON.parse(preferences)
+        : preferences
       : {};
 
     // Build UCP location
     const ucpLocation: UCPLocation | undefined = location
-      ? (typeof location === 'string' ? JSON.parse(location) : location)
+      ? typeof location === 'string'
+        ? JSON.parse(location)
+        : location
       : undefined;
 
     // Return products from MockGateway catalog with search filtering
@@ -205,7 +218,7 @@ app.get('/api/search', async (req: Request, res: Response) => {
     if (query && typeof query === 'string') {
       const q = query.toLowerCase();
       filteredItems = catalog.items.filter(
-        item =>
+        (item) =>
           item.descriptor?.name?.toLowerCase().includes(q) ||
           item.descriptor?.short_desc?.toLowerCase().includes(q)
       );
@@ -334,14 +347,16 @@ app.post('/api/agent/buyer', async (req: Request, res: Response) => {
     const { prompt, sessionId, context } = req.body;
 
     if (!prompt || typeof prompt !== 'string') {
-      res.write(messageToSSE({
-        type: 'result',
-        subtype: 'error_during_execution',
-        is_error: true,
-        errors: ['Prompt is required and must be a string'],
-        uuid: crypto.randomUUID(),
-        session_id: sessionId || '',
-      } as any));
+      res.write(
+        messageToSSE({
+          type: 'result',
+          subtype: 'error_during_execution',
+          is_error: true,
+          errors: ['Prompt is required and must be a string'],
+          uuid: crypto.randomUUID(),
+          session_id: sessionId || '',
+        } as any)
+      );
       res.end();
       return;
     }
@@ -354,14 +369,16 @@ app.post('/api/agent/buyer', async (req: Request, res: Response) => {
     res.end();
   } catch (error) {
     console.error('Buyer agent error:', error);
-    res.write(messageToSSE({
-      type: 'result',
-      subtype: 'error_during_execution',
-      is_error: true,
-      errors: [error instanceof Error ? error.message : String(error)],
-      uuid: crypto.randomUUID(),
-      session_id: req.body?.sessionId || '',
-    } as any));
+    res.write(
+      messageToSSE({
+        type: 'result',
+        subtype: 'error_during_execution',
+        is_error: true,
+        errors: [error instanceof Error ? error.message : String(error)],
+        uuid: crypto.randomUUID(),
+        session_id: req.body?.sessionId || '',
+      } as any)
+    );
     res.end();
   }
 });
@@ -380,14 +397,16 @@ app.post('/api/agent/seller', async (req: Request, res: Response) => {
     const { prompt, sessionId, context } = req.body;
 
     if (!prompt || typeof prompt !== 'string') {
-      res.write(messageToSSE({
-        type: 'result',
-        subtype: 'error_during_execution',
-        is_error: true,
-        errors: ['Prompt is required and must be a string'],
-        uuid: crypto.randomUUID(),
-        session_id: sessionId || '',
-      } as any));
+      res.write(
+        messageToSSE({
+          type: 'result',
+          subtype: 'error_during_execution',
+          is_error: true,
+          errors: ['Prompt is required and must be a string'],
+          uuid: crypto.randomUUID(),
+          session_id: sessionId || '',
+        } as any)
+      );
       res.end();
       return;
     }
@@ -400,14 +419,16 @@ app.post('/api/agent/seller', async (req: Request, res: Response) => {
     res.end();
   } catch (error) {
     console.error('Seller agent error:', error);
-    res.write(messageToSSE({
-      type: 'result',
-      subtype: 'error_during_execution',
-      is_error: true,
-      errors: [error instanceof Error ? error.message : String(error)],
-      uuid: crypto.randomUUID(),
-      session_id: req.body?.sessionId || '',
-    } as any));
+    res.write(
+      messageToSSE({
+        type: 'result',
+        subtype: 'error_during_execution',
+        is_error: true,
+        errors: [error instanceof Error ? error.message : String(error)],
+        uuid: crypto.randomUUID(),
+        session_id: req.body?.sessionId || '',
+      } as any)
+    );
     res.end();
   }
 });
@@ -480,9 +501,7 @@ app.post('/api/cart', (req: Request, res: Response) => {
     const session = getOrCreateSession(sessionId);
 
     // Check if item already exists in cart
-    const existingItemIndex = session.items.findIndex(
-      (cartItem) => cartItem.item.id === item.id
-    );
+    const existingItemIndex = session.items.findIndex((cartItem) => cartItem.item.id === item.id);
 
     if (existingItemIndex >= 0) {
       // Update existing item quantity
@@ -695,7 +714,7 @@ function calculateQuote(session: UCPSession): UCPQuote {
   for (const sessionItem of session.items) {
     const itemPrice = sessionItem.item.price?.value
       ? parseFloat(sessionItem.item.price.value)
-      : sessionItem.item.price?.amount ?? 0;
+      : (sessionItem.item.price?.amount ?? 0);
     subtotal += itemPrice * sessionItem.quantity;
   }
 
@@ -724,7 +743,7 @@ function calculateQuote(session: UCPSession): UCPQuote {
       ...session.items.map((sessionItem) => {
         const itemPrice = sessionItem.item.price?.value
           ? parseFloat(sessionItem.item.price.value)
-          : sessionItem.item.price?.amount ?? 0;
+          : (sessionItem.item.price?.amount ?? 0);
         return {
           title: getItemName(sessionItem.item),
           type: 'item' as const,
@@ -1077,9 +1096,10 @@ app.get('/api/orders/:id/track', (req: Request, res: Response) => {
       status: order.status,
       fulfillmentStatus: order.fulfillment.status,
       estimatedDelivery: order.fulfillment.estimatedTime,
-      currentLocation: order.fulfillment.status === 'in_transit'
-        ? { gps: '12.9716,77.5946', timestamp: new Date().toISOString() }
-        : undefined,
+      currentLocation:
+        order.fulfillment.status === 'in_transit'
+          ? { gps: '12.9716,77.5946', timestamp: new Date().toISOString() }
+          : undefined,
       trackingId: order.fulfillment.tracking?.id || `TRACK-${order.id.substring(5)}`,
       agent: order.fulfillment.agent,
       updatedAt: order.updatedAt,
@@ -1182,12 +1202,16 @@ app.get('/api/search/stream', async (req: Request, res: Response) => {
 
     // Build UCP preferences
     const ucpPreferences: UCPSearchPreferences = preferences
-      ? (typeof preferences === 'string' ? JSON.parse(preferences) : preferences)
+      ? typeof preferences === 'string'
+        ? JSON.parse(preferences)
+        : preferences
       : {};
 
     // Build UCP location
     const ucpLocation: UCPLocation | undefined = location
-      ? (typeof location === 'string' ? JSON.parse(location) : location)
+      ? typeof location === 'string'
+        ? JSON.parse(location)
+        : location
       : undefined;
 
     // Simulate progressive disclosure with delays
@@ -1217,7 +1241,7 @@ app.get('/api/search/stream', async (req: Request, res: Response) => {
     if (query && typeof query === 'string') {
       const q = query.toLowerCase();
       filteredItems = catalog.items.filter(
-        item =>
+        (item) =>
           item.descriptor?.name?.toLowerCase().includes(q) ||
           item.descriptor?.short_desc?.toLowerCase().includes(q)
       );
@@ -1248,7 +1272,7 @@ app.get('/api/search/stream', async (req: Request, res: Response) => {
       res.write(`data: ${JSON.stringify(resultEvent)}\n\n`);
 
       // Simulate network delay between batches (100-500ms)
-      await new Promise(resolve => setTimeout(resolve, Math.random() * 400 + 100));
+      await new Promise((resolve) => setTimeout(resolve, Math.random() * 400 + 100));
     }
 
     // Send completion signal
@@ -1516,7 +1540,9 @@ if (process.env.NODE_ENV !== 'test' && !process.env.VITEST) {
       console.log(`MockGateway running on port ${mockGatewayPort} for realistic testing`);
 
       // Log MockGateway configuration
-      console.log(`MockGateway config: delay=${DEFAULT_CONFIG.callbackDelay}ms, autoCallback=${DEFAULT_CONFIG.autoCallback}`);
+      console.log(
+        `MockGateway config: delay=${DEFAULT_CONFIG.callbackDelay}ms, autoCallback=${DEFAULT_CONFIG.autoCallback}`
+      );
     } catch (error) {
       console.error('Failed to start MockGateway:', error);
     }

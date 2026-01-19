@@ -90,7 +90,7 @@ describe('WEEK2-001: Progressive disclosure via SSE endpoint', () => {
       const headers = {
         'Content-Type': 'text/event-stream',
         'Cache-Control': 'no-cache',
-        'Connection': 'keep-alive',
+        Connection: 'keep-alive',
         'X-Accel-Buffering': 'no',
       };
 
@@ -112,7 +112,7 @@ describe('WEEK2-001: Progressive disclosure via SSE endpoint', () => {
 
       for (let i = 0; i < totalBatches; i++) {
         // Simulate network delay
-        await new Promise(resolve => setTimeout(resolve, Math.random() * 400 + 100));
+        await new Promise((resolve) => setTimeout(resolve, Math.random() * 400 + 100));
       }
 
       const elapsed = Date.now() - startTime;

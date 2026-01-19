@@ -50,15 +50,9 @@ export async function generateKeyPair(): Promise<KeyPair> {
   const keyPair = sodium.crypto_sign_keypair();
 
   // Encode to base64
-  const publicKey = sodium.to_base64(
-    keyPair.publicKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const publicKey = sodium.to_base64(keyPair.publicKey, sodium.base64_variants.ORIGINAL);
 
-  const privateKey = sodium.to_base64(
-    keyPair.privateKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const privateKey = sodium.to_base64(keyPair.privateKey, sodium.base64_variants.ORIGINAL);
 
   return {
     publicKey,
@@ -72,30 +66,19 @@ export async function generateKeyPair(): Promise<KeyPair> {
  * @param seed - Base64 encoded seed (32 bytes)
  * @returns Promise resolving to base64-encoded key pair
  */
-export async function generateKeyPairFromSeed(
-  seed: string
-): Promise<KeyPair> {
+export async function generateKeyPairFromSeed(seed: string): Promise<KeyPair> {
   const sodium = await getSodium();
 
   // Decode seed from base64
-  const seedBytes = sodium.from_base64(
-    seed,
-    sodium.base64_variants.ORIGINAL
-  );
+  const seedBytes = sodium.from_base64(seed, sodium.base64_variants.ORIGINAL);
 
   // Generate key pair from seed
   const keyPair = sodium.crypto_sign_seed_keypair(seedBytes);
 
   // Encode to base64
-  const publicKey = sodium.to_base64(
-    keyPair.publicKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const publicKey = sodium.to_base64(keyPair.publicKey, sodium.base64_variants.ORIGINAL);
 
-  const privateKey = sodium.to_base64(
-    keyPair.privateKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const privateKey = sodium.to_base64(keyPair.privateKey, sodium.base64_variants.ORIGINAL);
 
   return {
     publicKey,
@@ -113,10 +96,7 @@ export async function getPublicKey(privateKey: string): Promise<string> {
   const sodium = await getSodium();
 
   // Decode private key from base64
-  const privateKeyBytes = sodium.from_base64(
-    privateKey,
-    sodium.base64_variants.ORIGINAL
-  );
+  const privateKeyBytes = sodium.from_base64(privateKey, sodium.base64_variants.ORIGINAL);
 
   // In libsodium Ed25519, the private key format is:
   // First 32 bytes: seed
@@ -125,8 +105,5 @@ export async function getPublicKey(privateKey: string): Promise<string> {
   const publicKeyBytes = privateKeyBytes.subarray(32);
 
   // Encode to base64
-  return sodium.to_base64(
-    publicKeyBytes,
-    sodium.base64_variants.ORIGINAL
-  );
+  return sodium.to_base64(publicKeyBytes, sodium.base64_variants.ORIGINAL);
 }

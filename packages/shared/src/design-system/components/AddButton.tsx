@@ -77,7 +77,8 @@ export function DramsAddButton({
   const [isHovered, setIsHovered] = useState(false);
   const [isActive, setIsActive] = useState(false);
 
-  const variantStyle = variant === 'primary' ? PRIMARY_STYLE : variant === 'danger' ? DANGER_STYLE : SECONDARY_STYLE;
+  const variantStyle =
+    variant === 'primary' ? PRIMARY_STYLE : variant === 'danger' ? DANGER_STYLE : SECONDARY_STYLE;
   const sizeStyle = SIZE_STYLES[size];
 
   return (
@@ -95,7 +96,12 @@ export function DramsAddButton({
         width: fullWidth ? '100%' : 'auto',
         opacity: disabled ? 0.5 : 1,
         cursor: disabled ? 'not-allowed' : 'pointer',
-        transform: (isHovered && !disabled) ? `scale(${HOVER_SCALE})` : (isActive ? `scale(${ACTIVE_SCALE})` : 'none'),
+        transform:
+          isHovered && !disabled
+            ? `scale(${HOVER_SCALE})`
+            : isActive
+              ? `scale(${ACTIVE_SCALE})`
+              : 'none',
         pointerEvents: disabled || loading ? 'none' : 'auto',
       }}
     >
@@ -110,10 +116,11 @@ export function DramsAddButton({
             strokeWidth="2"
             style={{ animation: 'spin 1s linear infinite' }}
           >
-            <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4m-2.83 6.17l-2.83 2.83m8.48-8.48l-2.83-2.83"
-            style={{ stroke: 'currentColor' }}
-          />
-          <style>{`
+            <path
+              d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4m-2.83 6.17l-2.83 2.83m8.48-8.48l-2.83-2.83"
+              style={{ stroke: 'currentColor' }}
+            />
+            <style>{`
             @keyframes spin {
               to { transform: rotate(360deg); }
             }

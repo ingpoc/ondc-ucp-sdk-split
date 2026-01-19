@@ -1,6 +1,9 @@
 import { forwardRef, useRef, useEffect, useState, type CSSProperties } from 'react';
 
-export interface DramsInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'data-focused'> {
+export interface DramsInputProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'data-focused'
+> {
   /** Error state */
   error?: boolean;
 }
@@ -77,14 +80,8 @@ export const DramsInput = forwardRef<HTMLInputElement, DramsInputProps>(
     }, [ref]);
 
     // Separate layout styles (flex, width, etc.) from visual styles
-    const {
-      flex,
-      minWidth,
-      maxWidth,
-      width,
-      height,
-      ...visualStyles
-    } = (style || {}) as CSSProperties;
+    const { flex, minWidth, maxWidth, width, height, ...visualStyles } = (style ||
+      {}) as CSSProperties;
 
     const wrapperStyle: CSSProperties = {
       ...TEXT_BOX_STYLE,

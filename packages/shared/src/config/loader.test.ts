@@ -168,9 +168,9 @@ describe('Config Loader', () => {
       process.env.ONDC_SUBSCRIBER_ID = 'ondc.example.com';
       process.env.ONDC_PRIVATE_KEY = 'dGVzdC1wcml2YXRlLWtleQ==';
 
-      expect(() =>
-        loadConfigWithOverrides({ environment: 'production' })
-      ).toThrow(MissingEnvVarError);
+      expect(() => loadConfigWithOverrides({ environment: 'production' })).toThrow(
+        MissingEnvVarError
+      );
     });
   });
 

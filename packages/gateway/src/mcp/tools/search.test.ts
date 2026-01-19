@@ -118,9 +118,7 @@ describe('ondc_search handler', () => {
     vi.clearAllMocks();
 
     // Setup mock poller to return sample response
-    (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(
-      sampleBecknResponse
-    );
+    (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(sampleBecknResponse);
 
     const deps: SearchToolDependencies = {
       client: mockClient,
@@ -174,10 +172,7 @@ describe('ondc_search handler', () => {
     await handler({ category: 'grocery' });
 
     expect(mockPoller.waitForCallback).toHaveBeenCalledTimes(1);
-    expect(mockPoller.waitForCallback).toHaveBeenCalledWith(
-      expect.stringContaining('txn-'),
-      5000
-    );
+    expect(mockPoller.waitForCallback).toHaveBeenCalledWith(expect.stringContaining('txn-'), 5000);
   });
 
   it('should return UCP-formatted results', async () => {
@@ -242,7 +237,9 @@ describe('ondc_search handler', () => {
     });
 
     const setCalls = (mockStateStore.set as ReturnType<typeof vi.fn>).mock.calls;
-    const storeCall = setCalls[0]?.[1] as { data: { query: { priceRange?: { max: number }; minRating?: number } } };
+    const storeCall = setCalls[0]?.[1] as {
+      data: { query: { priceRange?: { max: number }; minRating?: number } };
+    };
     expect(storeCall?.data?.query?.priceRange).toEqual({ max: 500 });
     expect(storeCall?.data?.query?.minRating).toBe(4);
   });
@@ -270,9 +267,7 @@ describe('ondc_search handler', () => {
       },
     };
 
-    (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(
-      multiItemResponse
-    );
+    (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(multiItemResponse);
 
     const result = (await handler({
       category: 'grocery',
@@ -325,9 +320,7 @@ describe('ondc_search handler', () => {
         },
       };
 
-      (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(
-        multiItemResponse
-      );
+      (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(multiItemResponse);
 
       const result = (await handler({
         category: 'grocery',
@@ -402,9 +395,7 @@ describe('ondc_search handler', () => {
         },
       };
 
-      (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(
-        multiItemResponse
-      );
+      (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(multiItemResponse);
 
       const result = (await handler({
         category: 'grocery',
@@ -450,9 +441,7 @@ describe('ondc_search handler', () => {
         },
       };
 
-      (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(
-        emptyResponse
-      );
+      (mockPoller.waitForCallback as ReturnType<typeof vi.fn>).mockResolvedValue(emptyResponse);
 
       const result = (await handler({
         category: 'grocery',

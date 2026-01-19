@@ -62,9 +62,7 @@ vi.mock('@ondc-sdk/shared', async () => {
             message: {
               order: {
                 provider: { id: 'provider-1' },
-                items: [
-                  { id: 'item-1', quantity: { count: 2 } },
-                ],
+                items: [{ id: 'item-1', quantity: { count: 2 } }],
                 quote: {
                   price: { currency: 'INR', value: '1998.00' },
                   breakup: [
@@ -97,9 +95,7 @@ vi.mock('@ondc-sdk/shared', async () => {
             message: {
               order: {
                 provider: { id: 'provider-1' },
-                items: [
-                  { id: 'item-1', quantity: { count: 2 } },
-                ],
+                items: [{ id: 'item-1', quantity: { count: 2 } }],
                 billing: {
                   name: 'John Doe',
                   phone: '+919876543210',
@@ -131,9 +127,7 @@ vi.mock('@ondc-sdk/shared', async () => {
                 id: 'order-abc-123',
                 state: 'Created',
                 provider: { id: 'provider-1' },
-                items: [
-                  { id: 'item-1', quantity: { count: 2 } },
-                ],
+                items: [{ id: 'item-1', quantity: { count: 2 } }],
                 billing: {
                   name: 'John Doe',
                   phone: '+919876543210',
@@ -210,7 +204,7 @@ describe('SellerClient', () => {
         query: 'restaurant',
         location: {
           latitude: 28.6139,
-          longitude: 77.2090,
+          longitude: 77.209,
           city: 'Delhi',
           state: 'DL',
         },
@@ -318,9 +312,7 @@ describe('SellerClient', () => {
     it('should select with item-level fulfillment ID', async () => {
       const result = await client.select({
         providerId: 'provider-1',
-        items: [
-          { id: 'item-1', quantity: 1, fulfillmentId: 'fulfillment-1' },
-        ],
+        items: [{ id: 'item-1', quantity: 1, fulfillmentId: 'fulfillment-1' }],
       });
 
       expect(result.order).toBeDefined();
@@ -488,9 +480,7 @@ describe('SellerClient', () => {
 
       await client.sendRequest({ test: 'request' });
 
-      expect(consoleWarnSpy).toHaveBeenCalledWith(
-        expect.stringContaining('deprecated')
-      );
+      expect(consoleWarnSpy).toHaveBeenCalledWith(expect.stringContaining('deprecated'));
 
       consoleWarnSpy.mockRestore();
     });

@@ -126,7 +126,7 @@ describe('Orders API endpoints (SDK-BUYER-ORDERS-001)', () => {
 
     expect(response.status).toBe(400);
 
-    const data = await response.json() as { error: string };
+    const data = (await response.json()) as { error: string };
     expect(data.error).toContain('sessionId');
   });
 
@@ -141,7 +141,7 @@ describe('Orders API endpoints (SDK-BUYER-ORDERS-001)', () => {
 
     expect(response.status).toBe(404);
 
-    const data = await response.json() as { error: string };
+    const data = (await response.json()) as { error: string };
     expect(data.error).toContain('Session not found');
   });
 
@@ -161,7 +161,7 @@ describe('Orders API endpoints (SDK-BUYER-ORDERS-001)', () => {
 
     expect(response.status).toBe(400);
 
-    const data = await response.json() as { error: string };
+    const data = (await response.json()) as { error: string };
     expect(data.error).toContain('quote');
   });
 
@@ -218,7 +218,7 @@ describe('Orders API endpoints (SDK-BUYER-ORDERS-001)', () => {
 
     expect(response.status).toBe(404);
 
-    const data = await response.json() as { error: string };
+    const data = (await response.json()) as { error: string };
     expect(data.error).toContain('Order not found');
   });
 
@@ -249,7 +249,7 @@ describe('Orders API endpoints (SDK-BUYER-ORDERS-001)', () => {
 
     expect(response.status).toBe(400);
 
-    const data = await response.json() as { error: string };
+    const data = (await response.json()) as { error: string };
     expect(data.error).toContain('cannot be confirmed');
   });
 
@@ -258,7 +258,7 @@ describe('Orders API endpoints (SDK-BUYER-ORDERS-001)', () => {
 
     expect(response.status).toBe(200);
 
-    const data = await response.json() as {
+    const data = (await response.json()) as {
       success: boolean;
       tracking: {
         orderId: string;

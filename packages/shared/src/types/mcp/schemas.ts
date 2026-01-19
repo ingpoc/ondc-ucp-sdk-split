@@ -11,13 +11,15 @@ import type { MCPTool } from './tools';
  */
 export const ondcSearchTool: MCPTool = {
   name: 'ondc_search',
-  description: 'Search for products and services on the ONDC network. Returns items matching category, location, and preferences.',
+  description:
+    'Search for products and services on the ONDC network. Returns items matching category, location, and preferences.',
   inputSchema: {
     type: 'object',
     properties: {
       category: {
         type: 'string',
-        description: 'Product or service category to search (e.g., "grocery", "restaurant", "fashion")',
+        description:
+          'Product or service category to search (e.g., "grocery", "restaurant", "fashion")',
       },
       query: {
         type: 'string',
@@ -90,7 +92,8 @@ export const ondcSearchTool: MCPTool = {
  */
 export const ondcCheckoutTool: MCPTool = {
   name: 'ondc_checkout',
-  description: 'Initiate checkout for selected items. Creates a session and returns payment details.',
+  description:
+    'Initiate checkout for selected items. Creates a session and returns payment details.',
   inputSchema: {
     type: 'object',
     properties: {
@@ -183,7 +186,8 @@ export const ondcCheckoutTool: MCPTool = {
  */
 export const ondcStatusTool: MCPTool = {
   name: 'ondc_status',
-  description: 'Check the status of an existing ONDC order or session. Returns current status, tracking, and updates.',
+  description:
+    'Check the status of an existing ONDC order or session. Returns current status, tracking, and updates.',
   inputSchema: {
     type: 'object',
     properties: {
@@ -202,7 +206,8 @@ export const ondcStatusTool: MCPTool = {
  */
 export const ondcCancelTool: MCPTool = {
   name: 'ondc_cancel',
-  description: 'Cancel an existing ONDC order or session. Returns cancellation status and refund details.',
+  description:
+    'Cancel an existing ONDC order or session. Returns cancellation status and refund details.',
   inputSchema: {
     type: 'object',
     properties: {

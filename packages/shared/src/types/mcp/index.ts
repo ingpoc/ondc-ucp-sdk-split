@@ -4,13 +4,7 @@
  */
 
 // Core types
-export type {
-  MCPTool,
-  MCPToolInputSchema,
-  MCPProperty,
-  MCPToolResult,
-  MCPContent,
-} from './tools';
+export type { MCPTool, MCPToolInputSchema, MCPProperty, MCPToolResult, MCPContent } from './tools';
 
 // Tool input/output types
 export type {

@@ -103,7 +103,12 @@ export interface DramsFlipCardBackProps {
 }
 
 // Front Content Component
-export function FlipCardFront({ title, subtitle, stats, hint = 'Click to see specs' }: DramsFlipCardFrontProps) {
+export function FlipCardFront({
+  title,
+  subtitle,
+  stats,
+  hint = 'Click to see specs',
+}: DramsFlipCardFrontProps) {
   return (
     <React.Fragment>
       {title || subtitle || stats ? (
@@ -114,7 +119,9 @@ export function FlipCardFront({ title, subtitle, stats, hint = 'Click to see spe
             </h3>
           )}
           {subtitle && (
-            <div style={{ ...TYPOGRAPHY.bodySmall, color: DRAMS.textLight, marginBottom: SPACING.sm }}>
+            <div
+              style={{ ...TYPOGRAPHY.bodySmall, color: DRAMS.textLight, marginBottom: SPACING.sm }}
+            >
               {subtitle}
             </div>
           )}
@@ -152,7 +159,14 @@ export function FlipCardBack({ title = 'Specifications', specs }: DramsFlipCardB
   return (
     <React.Fragment>
       {title && (
-        <h3 style={{ ...TYPOGRAPHY.h4, color: DRAMS.textDark, marginBottom: SPACING.lg, textAlign: 'center' }}>
+        <h3
+          style={{
+            ...TYPOGRAPHY.h4,
+            color: DRAMS.textDark,
+            marginBottom: SPACING.lg,
+            textAlign: 'center',
+          }}
+        >
           {title}
         </h3>
       )}
@@ -161,7 +175,9 @@ export function FlipCardBack({ title = 'Specifications', specs }: DramsFlipCardB
           {specs.map((spec, index) => (
             <div key={index} style={SPEC_STYLE}>
               <div style={SPEC_DOT_STYLE} />
-              <span style={SPEC_TEXT_STYLE}>{spec.label}: {spec.value}</span>
+              <span style={SPEC_TEXT_STYLE}>
+                {spec.label}: {spec.value}
+              </span>
             </div>
           ))}
         </div>

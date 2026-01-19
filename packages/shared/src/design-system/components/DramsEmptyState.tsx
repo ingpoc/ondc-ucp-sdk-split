@@ -69,11 +69,7 @@ export function DramsEmptyState({
       <h3 style={TITLE_STYLE}>{title}</h3>
       {message && <p style={MESSAGE_STYLE}>{message}</p>}
       {actionLabel && onAction && (
-        <button
-          type="button"
-          onClick={onAction}
-          style={ACTION_BUTTON_STYLE}
-        >
+        <button type="button" onClick={onAction} style={ACTION_BUTTON_STYLE}>
           {actionLabel}
         </button>
       )}

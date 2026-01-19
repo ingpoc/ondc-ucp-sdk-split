@@ -5,7 +5,10 @@ import { DRAMS } from '../tokens';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React from 'react';
 
-export interface DramsSelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'data-focused' | 'data-error'> {
+export interface DramsSelectProps extends Omit<
+  React.SelectHTMLAttributes<HTMLSelectElement>,
+  'data-focused' | 'data-error'
+> {
   /** Options for the select */
   options: ReadonlyArray<{ value: string; label: string }>;
   /** Error state */
@@ -17,7 +20,10 @@ export interface DramsSelectProps extends Omit<React.SelectHTMLAttributes<HTMLSe
 const SELECT_UNIQUE_ID = 'drams-select-';
 
 export const DramsSelect = forwardRef<HTMLSelectElement, DramsSelectProps>(
-  ({ id, error = false, disabled = false, fullWidth = false, options, className, style, ...rest }, ref) => {
+  (
+    { id, error = false, disabled = false, fullWidth = false, options, className, style, ...rest },
+    ref
+  ) => {
     const [isFocused, setIsFocused] = useState(false);
     const uniqueId = id || `${SELECT_UNIQUE_ID}${Math.random().toString(36).slice(2, 9)}`;
 

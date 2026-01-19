@@ -3,12 +3,7 @@
  * Types for checkout session management
  */
 
-import type {
-  UCPAddress,
-  UCPContact,
-  UCPMetadata,
-  UCPPrice,
-} from './common';
+import type { UCPAddress, UCPContact, UCPMetadata, UCPPrice } from './common';
 import type { UCPItem, UCPFulfillmentOption } from './catalog';
 
 /** Checkout session */

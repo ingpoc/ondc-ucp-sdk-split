@@ -8,7 +8,10 @@ import React from 'react';
 
 export type DramsButtonVariant = 'primary' | 'secondary' | 'danger' | 'gray';
 
-export interface DramsButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'style'> {
+export interface DramsButtonProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  'style'
+> {
   /** Button variant */
   variant?: DramsButtonVariant;
   /** Full width */
@@ -37,16 +40,19 @@ const BUTTON_STYLES = {
 } as const;
 
 export const DramsButton = forwardRef<HTMLButtonElement, DramsButtonProps>(
-  ({
-    id,
-    variant = 'primary',
-    disabled = false,
-    fullWidth = false,
-    loading = false,
-    className,
-    children,
-    ...rest
-  }, ref) => {
+  (
+    {
+      id,
+      variant = 'primary',
+      disabled = false,
+      fullWidth = false,
+      loading = false,
+      className,
+      children,
+      ...rest
+    },
+    ref
+  ) => {
     const [isHovered, setIsHovered] = useState(false);
     const [isPressed, setIsPressed] = useState(false);
     const uniqueId = id || `${BUTTON_UNIQUE_ID}${Math.random().toString(36).slice(2, 9)}`;

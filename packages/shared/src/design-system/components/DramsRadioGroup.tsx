@@ -125,9 +125,7 @@ export function DramsRadioGroup({
               />
               <div style={RADIO_CONTENT_STYLE}>
                 <span style={RADIO_TEXT_STYLE}>{option.label}</span>
-                {option.description && (
-                  <span style={RADIO_DESC_STYLE}>{option.description}</span>
-                )}
+                {option.description && <span style={RADIO_DESC_STYLE}>{option.description}</span>}
               </div>
             </label>
           </div>
