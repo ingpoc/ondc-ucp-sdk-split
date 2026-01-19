@@ -17,7 +17,7 @@
       "id": "F002",
       "description": "Configure publish workflow with OIDC",
       "priority": "mvp",
-      "status": "pending",
+      "status": "implemented",
       "tier": "mvp",
       "acceptance": [
         "Publish workflow triggers on version tags",
