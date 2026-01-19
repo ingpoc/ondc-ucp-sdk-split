@@ -95,7 +95,7 @@
       "id": "F008",
       "description": "Configure Renovate for dependency updates",
       "priority": "core",
-      "status": "pending",
+      "status": "implemented",
       "tier": "core",
       "acceptance": [
         "Renovate config in renovate.json",
@@ -107,7 +107,7 @@
       "id": "F009",
       "description": "Add comprehensive documentation",
       "priority": "full",
-      "status": "pending",
+      "status": "implemented",
       "tier": "full",
       "acceptance": [
         "API documentation for each package",
@@ -120,7 +120,7 @@
       "id": "F010",
       "description": "Add integration tests",
       "priority": "full",
-      "status": "pending",
+      "status": "implemented",
       "tier": "full",
       "acceptance": [
         "End-to-end ONDC protocol tests",
